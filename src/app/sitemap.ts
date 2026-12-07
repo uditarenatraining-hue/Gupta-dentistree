@@ -4,6 +4,8 @@ import { DOCTORS } from "@/data/doctors";
 import { TREATMENTS } from "@/data/treatments";
 import { BLOG_ARTICLES } from "@/data/blog";
 
+export const dynamic = "force-static";
+
 const SITE_LAST_MODIFIED = new Date("2026-12-01T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { CLINIC_CONFIG } from "@/data/clinic";
 
+export const dynamic = "force-static";
+
 export default function robots(): MetadataRoute.Robots {
   const base = CLINIC_CONFIG.siteUrl.replace(/\/$/, "");
   const disallow = ["/admin/", "/api/"];

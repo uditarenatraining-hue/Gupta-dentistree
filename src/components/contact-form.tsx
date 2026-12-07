@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/input";
+import { getWhatsAppUrl } from "@/data/clinic";
 import { trackEvent } from "@/lib/analytics";
 
 export function ContactForm() {
@@ -22,6 +23,33 @@ export function ContactForm() {
     e.preventDefault();
     setErrorMsg(null);
     setSuccessMsg(null);
+    if (website) return;
+
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "true") {
+      const msg = [
+        "Hello Gupta's Dentistree, I have an enquiry from your website.",
+        `Name: ${name.trim()}`,
+        `Mobile: ${mobileNumber.trim()}`,
+        email.trim() ? `Email: ${email.trim()}` : null,
+        `Subject: ${subject.trim()}`,
+        `Message: ${message.trim()}`,
+      ]
+        .filter(Boolean)
+        .join("\n");
+      window.open(getWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
+      setSuccessMsg(
+        "Your message details have been prepared in WhatsApp (+91 98286 25984). You can also call us directly during OPD hours."
+      );
+      trackEvent("contact_form_submit", { subject });
+      setName("");
+      setMobileNumber("");
+      setEmail("");
+      setSubject("");
+      setMessage("");
+      setConsent(false);
+      return;
+    }
+
     setSubmitting(true);
 
     try {

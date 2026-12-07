@@ -74,6 +74,30 @@ export function AppointmentForm({
     setSuccessData(null);
 
     if (!validateClient()) return;
+    if (website) return;
+
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "true") {
+      const msg = [
+        "Hello Gupta's Dentistree, I would like to request an appointment.",
+        `Name: ${patientName.trim()}`,
+        `Mobile: ${mobileNumber.trim()}`,
+        `Email: ${email.trim()}`,
+        `Preferred Date: ${preferredDate}`,
+        `Preferred Time: ${preferredTime}`,
+        message.trim() ? `Concern: ${message.trim()}` : null,
+      ]
+        .filter(Boolean)
+        .join("\n");
+      const waUrl = getWhatsAppUrl(msg);
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      setSuccessData({
+        enquiryId: `WA-${Date.now().toString().slice(-6)}`,
+        message:
+          "Your appointment summary is ready on WhatsApp Clinic (+91 98286 25984). If WhatsApp did not open automatically, click 'Chat on WhatsApp' below.",
+      });
+      trackEvent("appointment_form_submit", { source_page: sourcePage });
+      return;
+    }
 
     setSubmitting(true);
     try {
