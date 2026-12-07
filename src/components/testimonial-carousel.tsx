@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight, ExternalLink, Pause, Play, Star } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -52,7 +53,7 @@ export function TestimonialCarousel({
             </a>
           </Button>
           <Button asChild variant="outline">
-            <a href="/patient-reviews/">Patient Review Guidelines</a>
+            <Link href="/patient-reviews/">Patient Review Guidelines</Link>
           </Button>
         </div>
       </Card>
