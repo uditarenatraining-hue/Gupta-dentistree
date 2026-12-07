@@ -1,0 +1,79 @@
+import type { Metadata } from "next";
+import { Clock, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { AppointmentForm } from "@/components/appointment-form";
+import { Card } from "@/components/ui/card";
+import { CLINIC_CONFIG } from "@/data/clinic";
+import { TrackedExternalLink } from "@/components/tracked-link";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Book Appointment | Gupta's Dentistree – Pratap Nagar, Jaipur",
+  description:
+    "Schedule your dental consultation at Gupta's Dentistree in Pratap Nagar, Jaipur. Morning (09:30 AM–01:30 PM) & Evening (05:00 PM–09:00 PM) slots available.",
+  path: "/book-appointment/",
+});
+
+export default function BookAppointmentPage() {
+  return (
+    <section className="bg-[#FAF8F3] py-14 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <Breadcrumbs items={[{ label: "Book Appointment" }]} />
+
+        <div className="grid gap-10 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-5 space-y-6">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6B3F]">
+              Schedule Your Visit
+            </span>
+            <h1 className="font-serif text-4xl font-semibold text-[#123B40] sm:text-5xl">
+              Book a Dental Consultation
+            </h1>
+            <p className="text-base leading-relaxed text-[#526168]">
+              Share your preferred date, time slot, and concern. Our coordinator at Gupta&apos;s Dentistree will assign an available specialist and confirm promptly by phone or WhatsApp.
+            </p>
+
+            <Card className="p-6 space-y-4 bg-white">
+              <div className="flex items-start gap-3 text-sm text-[#526168]">
+                <Clock className="h-4 w-4 shrink-0 text-[#C6A77A] mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold text-[#123B40]">Clinic Timings</p>
+                  <p className="mt-1">Mon–Sat: {CLINIC_CONFIG.hours[0].morning} &amp; {CLINIC_CONFIG.hours[0].evening}</p>
+                  <p>Sunday: By Appointment</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 text-sm text-[#526168]">
+                <Phone className="h-4 w-4 shrink-0 text-[#C6A77A] mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold text-[#123B40]">Direct Helpline</p>
+                  <TrackedExternalLink
+                    href={CLINIC_CONFIG.contact.phoneHref}
+                    event="phone_click"
+                    location="book_appointment_sidebar"
+                    className="font-medium text-[#123B40] hover:underline"
+                  >
+                    {CLINIC_CONFIG.contact.phoneDisplay}
+                  </TrackedExternalLink>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 text-sm text-[#526168]">
+                <MapPin className="h-4 w-4 shrink-0 text-[#C6A77A] mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold text-[#123B40]">Clinic Address</p>
+                  <p className="mt-0.5">{CLINIC_CONFIG.address.full}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 text-xs text-[#526168] border-t border-[#E9F2EF] pt-3">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#123B40] mt-0.5" aria-hidden="true" />
+                <span>Your phone number and enquiry details are used strictly for appointment coordination.</span>
+              </div>
+            </Card>
+          </div>
+
+          <div className="lg:col-span-7">
+            <AppointmentForm />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

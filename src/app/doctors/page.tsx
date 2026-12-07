@@ -1,0 +1,66 @@
+import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { DoctorCard } from "@/components/doctor-card";
+import { CtaSection } from "@/components/cta-section";
+import { CLINIC_CONFIG } from "@/data/clinic";
+import { DOCTORS } from "@/data/doctors";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Our Dentists in Jaipur | Dr. Ajay & Dr. Nikita Gupta",
+  description:
+    "Meet Dr. Ajay Gupta (BDS, MDS Implantologist) and Dr. Nikita Gupta (BDS Cosmetic & RCT Specialist) at Gupta's Dentistree in Pratap Nagar, Jaipur.",
+  path: "/doctors/",
+  image: {
+    url: "/images/clinic/doctors-emblem-standing.jpg",
+    width: 1200,
+    height: 900,
+    alt: "Dr. Ajay Gupta and Dr. Nikita Gupta at Gupta's Dentistree, Jaipur",
+  },
+});
+
+export default function DoctorsPage() {
+  return (
+    <>
+      <section className="bg-[#FAF8F3] py-10 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <Breadcrumbs items={[{ label: "Our Doctors" }]} />
+
+          <div className="mb-8 grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6B3F]">
+                Dental Specialists in Pratap Nagar, Jaipur
+              </span>
+              <h1 className="mt-2 font-serif text-4xl font-semibold text-[#123B40] sm:text-5xl">
+                Our Dental Team
+              </h1>
+              <p className="mt-3 text-base leading-relaxed text-[#526168]">
+                At Gupta&apos;s Dentistree, your treatment is guided directly by our founding dentists—combining prosthodontic implant expertise with gentle root canal and aesthetic care. Every patient receives unhurried diagnosis, transparent options, and direct specialist follow-up.
+              </p>
+            </div>
+            <div className="lg:col-span-4 rounded-2xl border border-[#DCE5E2] bg-white p-5 shadow-2xs space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8A6B3F]">
+                Direct Specialist Care Since {CLINIC_CONFIG.establishedYear}
+              </p>
+              <p className="text-sm font-medium text-[#123B40]">
+                MDS Prosthodontics · Endodontics · Cosmetic Dentistry
+              </p>
+              <p className="text-xs text-[#526168]">
+                Mon–Sat: {CLINIC_CONFIG.hours[0].morning} &amp; {CLINIC_CONFIG.hours[0].evening}
+              </p>
+            </div>
+          </div>
+
+          <h2 className="sr-only">Clinic Directors and Specialists</h2>
+          <div className="grid gap-8 lg:grid-cols-2">
+            {DOCTORS.map((doc) => (
+              <DoctorCard key={doc.slug} doctor={doc} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaSection source="doctors_listing_cta" />
+    </>
+  );
+}

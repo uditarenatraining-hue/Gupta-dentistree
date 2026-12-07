@@ -1,0 +1,164 @@
+import type { Metadata } from "next";
+import localFont from "next/font/local";
+import "./globals.css";
+import { Header } from "@/components/header";
+import { Footer } from "@/components/footer";
+import { WhatsAppFloating } from "@/components/whatsapp-floating";
+import { TrackingScripts } from "@/components/tracking-scripts";
+import { BookingModalProvider } from "@/components/booking-modal";
+import { CLINIC_CONFIG } from "@/data/clinic";
+import {
+  DEFAULT_OG_IMAGE,
+  DENTIST_SCHEMA_ID,
+  SITE_URL,
+  WEBSITE_SCHEMA_ID,
+} from "@/lib/seo";
+
+const playfair = localFont({
+  src: "./fonts/playfair-latin.woff2",
+  variable: "--font-playfair",
+  display: "swap",
+  weight: "400 800",
+});
+
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  variable: "--font-inter",
+  display: "swap",
+  weight: "100 900",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Gupta's Dentistree | Dentist in Pratap Nagar, Jaipur",
+    template: "%s",
+  },
+  description:
+    "Gupta's Dentistree in Pratap Nagar, Jaipur offers dental implants, root canal treatment, crowns & bridges, cosmetic dentistry, and gentle family care.",
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: CLINIC_CONFIG.name,
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
+  ...(CLINIC_CONFIG.tracking.gscVerification
+    ? { verification: { google: CLINIC_CONFIG.tracking.gscVerification } }
+    : {}),
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const dentistSchema = {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "@id": DENTIST_SCHEMA_ID,
+    name: CLINIC_CONFIG.name,
+    legalName: CLINIC_CONFIG.legalName,
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/images/brand/logo.jpg`,
+    image: `${SITE_URL}/images/clinic/clinic-tour-6.webp`,
+    telephone: CLINIC_CONFIG.contact.phoneDisplay,
+    email: CLINIC_CONFIG.contact.email,
+    priceRange: "$$",
+    hasMap: CLINIC_CONFIG.maps.directionsUrl,
+    medicalSpecialty: [
+      "Prosthodontics",
+      "Endodontics",
+      "Cosmetic Dentistry",
+      "Implantology",
+      "Orthodontics",
+      "Preventive Dentistry",
+    ],
+    areaServed: CLINIC_CONFIG.nearbyLocalities.map((locality) => ({
+      "@type": "Place",
+      name: `${locality}, Jaipur`,
+    })),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: CLINIC_CONFIG.address.line1,
+      addressLocality: "Pratap Nagar, Jaipur",
+      addressRegion: "Rajasthan",
+      postalCode: CLINIC_CONFIG.address.postalCode,
+      addressCountry: "IN",
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "09:30",
+        closes: "13:30",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "17:00",
+        closes: "21:00",
+      },
+    ],
+    sameAs: [CLINIC_CONFIG.social.facebook, CLINIC_CONFIG.social.instagram],
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": WEBSITE_SCHEMA_ID,
+    url: `${SITE_URL}/`,
+    name: CLINIC_CONFIG.name,
+    inLanguage: "en-IN",
+    publisher: {
+      "@id": DENTIST_SCHEMA_ID,
+    },
+  };
+
+  return (
+    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
+      <body className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#243238]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#123B40] focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+        >
+          Skip to main content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(dentistSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        <BookingModalProvider>
+          <Header />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <WhatsAppFloating />
+        </BookingModalProvider>
+        <TrackingScripts />
+      </body>
+    </html>
+  );
+}

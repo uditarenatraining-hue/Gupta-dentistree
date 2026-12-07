@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-teal-deep: #123B40;
+  --color-teal-deep-hover: #0D2D31;
+  --color-mint-soft: #E9F2EF;
+  --color-ivory-warm: #FAF8F3;
+  --color-gold-muted: #C6A77A;
+  --color-gold-soft: #E8DCC9;
+  --color-text-dark: #243238;
+  --color-text-muted: #526168;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --background: #FAF8F3;
+  --foreground: #243238;
+  --card: #FFFFFF;
+  --card-foreground: #243238;
+  --popover: #FFFFFF;
+  --popover-foreground: #243238;
+  --primary: #123B40;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E9F2EF;
+  --secondary-foreground: #123B40;
+  --muted: #E9F2EF;
+  --muted-foreground: #526168;
+  --accent: #C6A77A;
+  --accent-foreground: #123B40;
+  --destructive: #B91C1C;
+  --destructive-foreground: #FFFFFF;
+  --border: #DCE5E2;
+  --input: #CBD8D4;
+  --ring: #123B40;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: #123B40;
+    letter-spacing: -0.015em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #123B40;
+    outline-offset: 2px;
+  }
+}
