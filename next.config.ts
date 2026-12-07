@@ -39,7 +39,12 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   images: {
-    ...(isGithubPages ? { unoptimized: true } : {}),
+    ...(isGithubPages
+      ? {
+          loader: "custom",
+          loaderFile: "./src/lib/image-loader.ts",
+        }
+      : {}),
     formats: ["image/webp"],
     qualities: [75, 92, 95],
   },
