@@ -234,8 +234,16 @@ export default async function DoctorProfilePage({
                   className="aeo-summary space-y-3 text-base leading-relaxed text-[#526168]"
                 >
                   <p>
-                    {doctor.name} ({doctor.qualifications}) is {doctor.role} at Gupta&apos;s Dentistree in Sector 3, Pratap Nagar, Jaipur since 2017. {doctor.fullBio[0]} First, consultations combine clear chairside evaluation with Digital RVG X-rays. Second, in practice, care follows three transparent steps aligned with Dental Council of India and World Health Organization hygiene rules: 1. Oral screening; 2. Written restorative planning; 3. Sterile 2026 Class-B autoclave execution.
+                    {doctor.name} ({doctor.qualifications}) is {doctor.role} at Gupta&apos;s Dentistree in Sector 3, Pratap Nagar, Jaipur since 2017. {doctor.fullBio[0]}
                   </p>
+                  <p>
+                    First, consultations combine clear chairside evaluation with Digital RVG X-rays. Second, in practice, care follows three transparent Dental Council of India and World Health Organization steps for 2026:
+                  </p>
+                  <ol className="space-y-1.5 rounded-xl border border-[#DCE5E2] bg-white px-4 py-3 text-sm text-[#526168]">
+                    <li><strong className="text-[#123B40]">1. </strong>Oral screening and symptom review.</li>
+                    <li><strong className="text-[#123B40]">2. </strong>Written restorative planning before care begins.</li>
+                    <li><strong className="text-[#123B40]">3. </strong>Sterile Class-B autoclave execution.</li>
+                  </ol>
                   {doctor.fullBio.slice(1).map((p) => (
                     <p key={p}>{p}</p>
                   ))}

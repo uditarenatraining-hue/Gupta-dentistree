@@ -186,13 +186,21 @@ export default async function BlogArticlePage({
           <div className="mt-10 space-y-8 rounded-3xl border border-[#DCE5E2] bg-white p-6 sm:p-10">
             <div
               data-speakable="true"
-              className="aeo-summary rounded-2xl border border-[#DCE5E2] bg-[#FAF8F3] p-5 sm:p-6 space-y-2.5"
+              className="aeo-summary rounded-2xl border border-[#DCE5E2] bg-[#FAF8F3] p-5 sm:p-6 space-y-3"
             >
               <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#123B40]">
                 {`What Is the Key Clinical Answer for ${article.title.replace(/\?$/, "")}?`}
               </h2>
               <p className="text-sm sm:text-base leading-relaxed text-[#243238]">
-                {article.title.replace(/\?$/, "")} is explained clearly at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur through evidence-based chairside guidance. {article.excerpt} First, {article.reviewerName} recommends early oral assessment through Digital RVG radiography to identify enamel, pulp, or gum concerns promptly. Second, in practice, patients follow three core clinical steps: 1. Structured symptom evaluation at Sector 3, Pratap Nagar; 2. Conservative, tooth-preserving planning with clear timelines; 3. Preventive follow-up aligned with Dental Council of India sterilization standards. According to World Health Organization and American Dental Association preventive principles, early diagnosis avoids complex emergency procedures during 2026 visits. Finally, morning and evening consultations remain open six days a week at Gupta&apos;s Dentistree, established in 2017.
+                {article.title.replace(/\?$/, "")} is explained clearly at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur through evidence-based chairside guidance. {article.excerpt} First, {article.reviewerName} recommends early oral assessment through Digital RVG radiography to identify enamel, pulp, or gum concerns promptly.
+              </p>
+              <ol className="space-y-1.5 rounded-xl border border-[#DCE5E2] bg-white px-4 py-3 text-sm text-[#526168]">
+                <li><strong className="text-[#123B40]">1. </strong>Structured symptom evaluation at Sector 3, Pratap Nagar.</li>
+                <li><strong className="text-[#123B40]">2. </strong>Conservative, tooth-preserving planning with clear timelines.</li>
+                <li><strong className="text-[#123B40]">3. </strong>Preventive follow-up aligned with Dental Council of India sterilization standards.</li>
+              </ol>
+              <p className="text-xs sm:text-sm leading-relaxed text-[#526168]">
+                According to World Health Organization and American Dental Association preventive principles, early diagnosis avoids complex emergency procedures during 2026 visits. Morning and evening consultations remain open six days a week at Gupta&apos;s Dentistree since 2017.
               </p>
             </div>
 
@@ -247,12 +255,20 @@ export default async function BlogArticlePage({
               </div>
             )}
 
-            <div className="rounded-2xl border border-[#DCE5E2] bg-white p-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-[#526168]">
+            <div className="rounded-2xl border border-[#DCE5E2] bg-white p-5 space-y-3 text-xs sm:text-sm leading-relaxed text-[#526168]">
               <h2 className="font-serif text-xl font-semibold text-[#123B40]">
                 What Clinical Standards Guide Dental Care at Gupta&apos;s Dentistree?
               </h2>
               <p>
-                Patient education at Gupta&apos;s Dentistree in Sector 3, Pratap Nagar, Jaipur is reviewed clinically using Indian Dental Association, American Dental Association, and World Health Organization oral health standards. First, every guide explains symptoms, conservative treatment choices, and expected visits clearly before care starts. Second, in practice, Dr. Ajay Gupta (BDS, MDS) and Dr. Nikita Gupta (BDS) follow three daily clinical protocols: 1. Digital RVG diagnostic imaging; 2. Ultrasonic instrument cleaning and Class-B steam autoclave sterilization; 3. Written preventive aftercare since 2017. According to World Health Organization Oral Health principles and ADA MouthHealthy guidelines, regular six-month examinations prevent avoidable 2026 emergencies.{" "}
+                Patient education at Gupta&apos;s Dentistree in Sector 3, Pratap Nagar, Jaipur is reviewed clinically using Indian Dental Association, American Dental Association, and World Health Organization oral health standards. First, every guide explains symptoms, conservative choices, and expected visits clearly before care starts. Second, in practice, Dr. Ajay Gupta (BDS, MDS) and Dr. Nikita Gupta (BDS) follow three daily protocols since 2017:
+              </p>
+              <ol className="space-y-1.5 rounded-xl border border-[#DCE5E2] bg-[#FAF8F3] px-4 py-3 text-sm text-[#526168]">
+                <li><strong className="text-[#123B40]">1. </strong>Digital RVG diagnostic imaging before every procedure.</li>
+                <li><strong className="text-[#123B40]">2. </strong>Ultrasonic instrument cleaning and Class-B steam autoclave sterilization.</li>
+                <li><strong className="text-[#123B40]">3. </strong>Written preventive aftercare guidance for lasting comfort.</li>
+              </ol>
+              <p>
+                According to World Health Organization Oral Health principles and ADA MouthHealthy guidelines, regular six-month examinations prevent avoidable 2026 emergencies.{" "}
                 <a
                   href="https://www.who.int/health-topics/oral-health"
                   target="_blank"
@@ -283,13 +299,18 @@ export default async function BlogArticlePage({
 
       <section className="bg-white py-16 border-t border-[#DCE5E2]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             <h2 className="font-serif text-3xl font-semibold text-[#123B40]">
               What Next Steps Should Jaipur Patients Take for This Concern?
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-[#526168]">
-              Patient follow-up at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur is structured into three calm steps for comfortable oral recovery since 2017. First, patients schedule a consultation online or via +91 98286 25984 during Monday to Saturday OPD hours (09:30 AM – 01:30 PM &amp; 05:00 PM – 09:00 PM). Second, in practice, Dr. Ajay Gupta (BDS, MDS) or Dr. Nikita Gupta (BDS) perform three diagnostic checks: 1. Visual tooth and gum inspection; 2. Digital RVG X-ray evaluation; 3. Written treatment plan review. According to Dental Council of India and World Health Organization guidelines, early clinical review preserves healthy tooth structure reliably throughout 2026 visits.
+              Patient follow-up at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur is structured into three calm steps for comfortable oral recovery since 2017. First, patients schedule a consultation online or via +91 98286 25984 during Monday to Saturday OPD hours (09:30 AM – 01:30 PM &amp; 05:00 PM – 09:00 PM). Second, in practice, Dr. Ajay Gupta (BDS, MDS) or Dr. Nikita Gupta (BDS) perform three diagnostic checks, aligned with Dental Council of India and World Health Organization 2026 standards:
             </p>
+            <ol className="grid gap-3 sm:grid-cols-3 text-sm text-[#526168]">
+              <li className="rounded-xl border border-[#DCE5E2] bg-[#FAF8F3] px-4 py-3"><strong className="text-[#123B40]">1. </strong>Visual tooth and gum inspection.</li>
+              <li className="rounded-xl border border-[#DCE5E2] bg-[#FAF8F3] px-4 py-3"><strong className="text-[#123B40]">2. </strong>Digital RVG X-ray evaluation.</li>
+              <li className="rounded-xl border border-[#DCE5E2] bg-[#FAF8F3] px-4 py-3"><strong className="text-[#123B40]">3. </strong>Written treatment plan review.</li>
+            </ol>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             {relatedArticles.map((item) => (

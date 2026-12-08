@@ -1,5 +1,6 @@
 import { MapPin, Phone, MessageCircle, Clock, Navigation } from "lucide-react";
 import { CLINIC_CONFIG, getWhatsAppUrl } from "@/data/clinic";
+import { ClinicalPointsList } from "@/components/clinical-points-list";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { TrackedExternalLink } from "@/components/tracked-link";
@@ -23,8 +24,16 @@ export function LocationContactSection({
           </h2>
           <p className="text-sm sm:text-base leading-relaxed text-[#526168]">
             Gupta&apos;s Dentistree is located at {CLINIC_CONFIG.address.full} near Kumbha Marg and Tonk Road since 2017. First, families across{" "}
-            {CLINIC_CONFIG.nearbyLocalities.join(", ")} visit six days a week during morning and evening consultation slots. Second, in practice, booking involves three quick steps: 1. Call or WhatsApp {CLINIC_CONFIG.contact.phoneDisplay}; 2. Choose morning OPD (09:30 AM – 01:30 PM) or evening OPD (05:00 PM – 09:00 PM); 3. Arrive at Pratap Nagar Sector 3 easily via Haldighati Gate for 2026 visits. According to clinic guidelines, Sunday consultations run by prior appointment.
+            {CLINIC_CONFIG.nearbyLocalities.join(", ")} visit six days a week during morning and evening consultation slots. Second, in practice, booking involves three quick steps, with Sunday consultations available by prior appointment in 2026:
           </p>
+          <ClinicalPointsList
+            variant="grid"
+            items={[
+              `Call or WhatsApp ${CLINIC_CONFIG.contact.phoneDisplay}`,
+              "Choose morning OPD (09:30 AM – 01:30 PM) or evening OPD (05:00 PM – 09:00 PM)",
+              "Arrive at Pratap Nagar Sector 3 easily via Haldighati Gate",
+            ]}
+          />
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12">
