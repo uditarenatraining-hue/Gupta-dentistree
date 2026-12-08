@@ -17,7 +17,7 @@ export function DoctorCard({ doctor }: { doctor: DoctorProfile }) {
             alt={doctor.portraitAlt}
             fill
             quality={95}
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes="(max-width: 768px) 100vw, 25vw"
             className="object-cover object-top"
           />
         </div>

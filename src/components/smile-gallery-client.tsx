@@ -87,8 +87,8 @@ export function SmileGalleryClient({
                 alt={photo.alt}
                 fill
                 quality={95}
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="object-cover"
               />
               <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#123B40] opacity-0 transition-opacity group-hover:opacity-100">
                 <Expand className="h-4 w-4" aria-hidden="true" />

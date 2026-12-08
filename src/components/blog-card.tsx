@@ -17,8 +17,8 @@ export function BlogCard({ article }: { article: BlogArticle }) {
           alt={article.featuredImageAlt}
           fill
           quality={92}
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover"
         />
         <div className="absolute left-3 top-3">
           <Badge variant="mint" className="bg-white/95">

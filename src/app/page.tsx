@@ -436,7 +436,7 @@ export default async function HomePage() {
                       alt={item.imageAlt || item.title}
                       fill
                       quality={95}
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover"
                     />
                   </div>
