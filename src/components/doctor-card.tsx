@@ -27,9 +27,9 @@ export function DoctorCard({ doctor }: { doctor: DoctorProfile }) {
               <Badge variant="gold">{doctor.clinicRole}</Badge>
               <Badge variant="mint">{doctor.qualifications}</Badge>
             </div>
-            <h3 className="mt-3 font-serif text-2xl font-semibold text-[#123B40] sm:text-3xl">
+            <p className="mt-3 font-serif text-2xl font-semibold text-[#123B40] sm:text-3xl">
               {doctor.name}
-            </h3>
+            </p>
             <p className="mt-1 text-sm font-medium text-[#8A6B3F]">{doctor.role}</p>
 
             <p className="mt-4 text-sm leading-relaxed text-[#526168]">

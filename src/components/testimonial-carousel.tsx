@@ -35,9 +35,9 @@ export function TestimonialCarousel({
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#E9F2EF] text-[#123B40]">
           <Star className="h-5 w-5 text-[#C6A77A]" aria-hidden="true" />
         </div>
-        <h3 className="mt-4 font-serif text-2xl font-semibold text-[#123B40]">
+        <p className="mt-4 font-serif text-2xl font-semibold text-[#123B40]">
           Authentic Google Patient Reviews
-        </h3>
+        </p>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#526168]">
           To uphold complete transparency and Dental Council of India ethics, Gupta&apos;s Dentistree never displays fabricated testimonials. Verified patient reviews from our Google Business Profile can be read directly on Google or imported via the Clinic Admin panel.
         </p>

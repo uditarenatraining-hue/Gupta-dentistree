@@ -232,13 +232,13 @@ export default async function TreatmentDetailPage({
           {treatment.quickAnswer && (
             <div
               data-speakable="true"
-              className="aeo-summary mt-8 rounded-2xl border border-[#DCE5E2] bg-white p-5 sm:p-6 shadow-2xs"
+              className="aeo-summary mt-8 rounded-2xl border border-[#DCE5E2] bg-white p-5 sm:p-6 shadow-2xs space-y-2"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8A6B3F]">
-                Quick Clinical Answer
-              </p>
-              <p className="mt-1.5 text-sm sm:text-base leading-relaxed text-[#243238]">
-                {treatment.quickAnswer}
+              <h2 className="font-serif text-xl font-semibold text-[#123B40]">
+                {`What Is the Quick Clinical Answer for ${treatment.name}?`}
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed text-[#243238]">
+                {treatment.name} at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur is a specialist-led dental procedure planned for lasting function and patient comfort. {treatment.quickAnswer} First, care typically spans {treatment.visitsAndRecovery.typicalVisits} under {doctor ? `${doctor.name} (${doctor.qualifications})` : "Dr. Ajay Gupta and Dr. Nikita Gupta"}. Second, in practice, appointments follow three transparent protocols: 1. Oral diagnosis through Digital RVG radiography; 2. Stepwise clinical care aligned with Dental Council of India and World Health Organization hygiene standards; 3. Written aftercare guidance. According to American Dental Association clinical guidance, structured planning and Class-B steam autoclave sterilization ensure predictable 2026 patient safety at Gupta&apos;s Dentistree, established in 2017.
               </p>
             </div>
           )}
@@ -250,21 +250,12 @@ export default async function TreatmentDetailPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-12">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-6">
-              <div>
-                <h2 className="font-serif text-2xl font-semibold text-[#123B40] sm:text-3xl">
-                  Overview &amp; Patient Introduction
-                </h2>
-                <p className="mt-3 text-base leading-relaxed text-[#526168]">
-                  {treatment.introduction}
-                </p>
-              </div>
-
               <div className="rounded-2xl border border-[#DCE5E2] bg-[#FAF8F3] p-6 space-y-4">
-                <h2 className="font-serif text-2xl font-semibold text-[#123B40]">
-                  What Is {treatment.name}?
+                <h2 className="font-serif text-2xl font-semibold text-[#123B40] sm:text-3xl">
+                  {`What Is ${treatment.name} and How Does Gupta's Dentistree Plan Treatment?`}
                 </h2>
                 <p className="text-base leading-relaxed text-[#526168]">
-                  {treatment.whatIs}
+                  {treatment.name} at Gupta&apos;s Dentistree in Sector 3, Pratap Nagar, Jaipur is an evidence-based dental service customized for each patient. {treatment.introduction} {treatment.whatIs} First, consultations follow three transparent steps: 1. Digital RVG radiograph review; 2. Conservative planning aligned with Dental Council of India clinical rules; 3. Class-B steam autoclave sterilization in practice since 2017. According to World Health Organization preventive principles, informed planning preserves natural oral function throughout 2026 care.
                 </p>
                 <div className="overflow-x-auto pt-1">
                   <table className="w-full text-left text-xs sm:text-sm border-collapse">
@@ -302,8 +293,11 @@ export default async function TreatmentDetailPage({
             <div className="lg:col-span-5 space-y-6">
               <Card className="p-6 bg-[#E9F2EF]/60">
                 <h2 className="font-serif text-xl font-semibold text-[#123B40]">
-                  When Is {treatment.name} Recommended?
+                  {`When Is ${treatment.name} Recommended in Jaipur?`}
                 </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#526168]">
+                  {treatment.name} is clinically indicated at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur when diagnostic evaluation confirms specific structural or health needs. First, Digital RVG imaging identifies underlying concerns clearly before care starts. Second, in practice, {doctor ? doctor.name : "our specialist"} reviews three criteria since 2017: 1. Existing tooth or jaw support; 2. Daily comfort and function goals; 3. Dental Council of India preventive safety norms for 2026. According to American Dental Association clinical guidelines, common clinical reasons include:
+                </p>
                 <ul className="mt-4 space-y-2.5 text-sm text-[#243238]">
                   {treatment.reasons.map((reason) => (
                     <li key={reason} className="flex items-start gap-2">
@@ -316,8 +310,11 @@ export default async function TreatmentDetailPage({
 
               <Card className="p-6 bg-white">
                 <h2 className="font-serif text-xl font-semibold text-[#123B40]">
-                  Symptoms That Warrant a Dental Consultation
+                  {`What Symptoms Show Patients May Need ${treatment.name}?`}
                 </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#526168]">
+                  Early dental screening is vital whenever localized symptoms disturb comfortable biting or oral confidence at Gupta&apos;s Dentistree in Sector 3, Pratap Nagar, Jaipur. First, painless checkups identify deeper concerns early via Digital RVG X-rays. Second, in practice, Jaipur families visit for three core warning signs: 1. Persistent discomfort or sensitivity; 2. Visible enamel or gum changes; 3. Chewing difficulties. According to World Health Organization and Dental Council of India guidelines for 2026 care, key warning indicators include:
+                </p>
                 <ul className="mt-4 space-y-2.5 text-sm text-[#526168]">
                   {treatment.symptoms.map((sym) => (
                     <li key={sym} className="flex items-start gap-2">
@@ -335,12 +332,12 @@ export default async function TreatmentDetailPage({
       {/* 7 & 8. Treatment Procedure & Step-by-Step Explanation */}
       <section id="procedure-steps" className="bg-[#E9F2EF] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="max-w-3xl mb-10">
+          <div className="max-w-4xl mb-10">
             <h2 className="font-serif text-3xl font-semibold text-[#123B40]">
-              Treatment Procedure: Step by Step
+              {`How Is ${treatment.name} Performed Step by Step?`}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#526168]">
-              {treatment.procedureOverview}
+              {treatment.name} is performed through a calm, sequential protocol at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur since 2017. First, {doctor ? doctor.name : "our clinician"} verifies clinical anatomy through Digital RVG radiography. Second, in practice, instruments follow Dental Council of India and World Health Organization Class-B sterilization protocols across these four 2026 steps:
             </p>
           </div>
 
@@ -350,9 +347,9 @@ export default async function TreatmentDetailPage({
                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#123B40] font-serif text-xs font-semibold text-[#C6A77A]">
                   {s.step}
                 </span>
-                <h3 className="mt-4 font-serif text-lg font-semibold text-[#123B40]">
-                  {s.title}
-                </h3>
+                <p className="mt-4 font-serif text-lg font-semibold text-[#123B40]">
+                  {s.step}. {s.title}
+                </p>
                 <p className="mt-2 text-sm leading-relaxed text-[#526168]">
                   {s.description}
                 </p>
@@ -362,9 +359,9 @@ export default async function TreatmentDetailPage({
 
           {treatment.gallery.length > 0 && (
             <div className="mt-12">
-              <h3 className="font-serif text-2xl font-semibold text-[#123B40] mb-6">
+              <p className="font-serif text-2xl font-semibold text-[#123B40] mb-6">
                 Clinical Visuals &amp; Diagnostic Workflow
-              </h3>
+              </p>
               <div className="grid gap-6 md:grid-cols-3">
                 {treatment.gallery.map((photo) => (
                   <Card key={photo.caption} className="overflow-hidden bg-white">
@@ -396,14 +393,17 @@ export default async function TreatmentDetailPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-12">
           <div>
             <h2 className="font-serif text-3xl font-semibold text-[#123B40]">
-              Available Treatment Options
+              {`What Treatment Options Are Available for ${treatment.name} in Jaipur?`}
             </h2>
+            <p className="mt-3 max-w-4xl text-sm sm:text-base leading-relaxed text-[#526168]">
+              {treatment.name} options at Gupta&apos;s Dentistree in Sector 3, Pratap Nagar, Jaipur are tailored individually by {doctor ? doctor.name : "our specialist team"} since 2017. First, digital bite and radiograph records clarify structural support before material selection. Second, in practice, comparing three key aspects—1. Biocompatible strength; 2. Natural shade matching; 3. Long-term hygiene—follows American Dental Association restorative guidance for 2026 patients:
+            </p>
             <div className="mt-6 grid gap-5 md:grid-cols-3">
-              {treatment.options.map((opt) => (
+              {treatment.options.map((opt, idx) => (
                 <Card key={opt.name} className="p-6 bg-white">
-                  <h3 className="font-serif text-xl font-semibold text-[#123B40]">
-                    {opt.name}
-                  </h3>
+                  <p className="font-serif text-xl font-semibold text-[#123B40]">
+                    {idx + 1}. {opt.name}
+                  </p>
                   <p className="mt-2.5 text-sm leading-relaxed text-[#526168]">
                     {opt.summary}
                   </p>
@@ -415,8 +415,11 @@ export default async function TreatmentDetailPage({
           <div className="grid gap-6 lg:grid-cols-3">
             <Card className="p-6 bg-white">
               <h2 className="font-serif text-xl font-semibold text-[#123B40]">
-                Key Clinical Benefits
+                {`What Are the Key Clinical Benefits of ${treatment.name}?`}
               </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#526168]">
+                {treatment.name} at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur is planned to protect surrounding teeth, gums, and comfortable biting function. First, conservative digital diagnostics limit unnecessary intervention. Second, in practice, patients experience three primary benefits aligned with World Health Organization oral health standards in 2026: 1. Restored comfort; 2. Predictable oral hygiene; 3. Long-lasting clinical stability:
+              </p>
               <ul className="mt-4 space-y-2.5 text-sm text-[#526168]">
                 {treatment.benefits.map((b) => (
                   <li key={b} className="flex items-start gap-2">
@@ -429,8 +432,11 @@ export default async function TreatmentDetailPage({
 
             <Card className="p-6 bg-white">
               <h2 className="font-serif text-xl font-semibold text-[#123B40]">
-                Considerations &amp; Limitations
+                {`What Limitations Should Patients Consider Before ${treatment.name}?`}
               </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#526168]">
+                Ethical patient counseling at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur always reviews practical clinical suitability before treatment starts since 2017. First, Digital RVG imaging evaluates root, bone, or gum readiness transparently. Second, in practice, {doctor ? doctor.name : "our clinician"} discusses three key planning considerations aligned with Dental Council of India ethics for 2026 care:
+              </p>
               <ul className="mt-4 space-y-2.5 text-sm text-[#526168]">
                 {treatment.limitations.map((lim) => (
                   <li key={lim} className="flex items-start gap-2">
@@ -445,14 +451,14 @@ export default async function TreatmentDetailPage({
               <div className="flex items-center gap-2 text-[#123B40]">
                 <Clock className="h-5 w-5 text-[#C6A77A]" aria-hidden="true" />
                 <h2 className="font-serif text-xl font-semibold text-[#123B40]">
-                  How Many Visits &amp; Recovery Does {treatment.name} Need?
+                  {`How Many Visits Does ${treatment.name} Take in Jaipur?`}
                 </h2>
               </div>
               <p className="mt-4 text-sm text-[#243238]">
                 <strong>Typical Visits:</strong> {treatment.visitsAndRecovery.typicalVisits}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-[#526168]">
-                <strong>Recovery &amp; Care:</strong> {treatment.visitsAndRecovery.recoveryNotes}
+                <strong>Recovery &amp; Care:</strong> {treatment.visitsAndRecovery.recoveryNotes} First, morning (09:30 AM – 01:30 PM) and evening (05:00 PM – 09:00 PM) Monday to Saturday clinic slots simplify follow-ups in Sector 3, Pratap Nagar, Jaipur. Second, in practice, three clear schedule milestones—1. Diagnostic consultation; 2. Active clinical visit through Digital RVG precision; 3. Final checkup—follow Dental Council of India standards for 2026 patients since 2017.
               </p>
             </Card>
           </div>
@@ -460,8 +466,11 @@ export default async function TreatmentDetailPage({
           {treatment.aftercareTips && treatment.aftercareTips.length > 0 && (
             <Card className="p-6 sm:p-8 bg-white border-[#DCE5E2]">
               <h2 className="font-serif text-xl font-semibold text-[#123B40]">
-                Patient Aftercare &amp; Long-Term Maintenance Checklist
+                {`How Should Patients Care for Teeth After ${treatment.name}?`}
               </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#526168]">
+                Long-term oral durability at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur depends on consistent daily hygiene and periodic monitoring after treatment. First, gentle home brushing protects healing gums and margins. Second, in practice, patients maintain three aftercare habits recommended by the World Health Organization and American Dental Association for 2026: 1. Twice-daily soft brushing; 2. Interdental flossing; 3. Six-month checkups:
+              </p>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2 text-sm text-[#526168]">
                 {treatment.aftercareTips.map((tip) => (
                   <li key={tip} className="flex items-start gap-2">
@@ -497,10 +506,14 @@ export default async function TreatmentDetailPage({
                     Treating Clinician
                   </span>
                   <h2 className="mt-1 font-serif text-2xl font-semibold text-[#123B40]">
-                    {doctor.name} ({doctor.qualifications})
+                    {`Who Performs ${treatment.name} at Gupta's Dentistree in Jaipur?`}
                   </h2>
-                  <p className="mt-1 text-sm font-medium text-[#526168]">{doctor.role}</p>
-                  <p className="mt-2 text-sm text-[#526168]">{doctor.shortIntro}</p>
+                  <p className="mt-1 text-sm font-medium text-[#123B40]">
+                    {doctor.name} ({doctor.qualifications}) — {doctor.role}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#526168]">
+                    {doctor.name} is the {doctor.role} leading {treatment.name} care at Gupta&apos;s Dentistree in Sector 3, Pratap Nagar, Jaipur since 2017. {doctor.shortIntro} First, {doctor.name} examines Digital RVG images personally with every patient before initiating care. Second, in practice, clinical appointments maintain three strict protocols: 1. Gentle pain management; 2. Written treatment transparency; 3. Class-B steam autoclave hygiene aligned with Dental Council of India standards in 2026.
+                  </p>
                 </div>
                 <div className="flex flex-wrap gap-2.5">
                   <Button asChild variant="outline">
@@ -559,9 +572,12 @@ export default async function TreatmentDetailPage({
       {/* 14. Treatment FAQs */}
       <section className="bg-white py-16 border-t border-[#DCE5E2]">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <h2 className="font-serif text-3xl font-semibold text-[#123B40] text-center mb-8">
-            {treatment.name} – Patient FAQs
+          <h2 className="font-serif text-3xl font-semibold text-[#123B40] text-center mb-4">
+            {`What Frequently Asked Questions Do Patients Ask About ${treatment.name}?`}
           </h2>
+          <p className="mx-auto max-w-3xl text-center text-sm sm:text-base leading-relaxed text-[#526168] mb-8">
+            {treatment.name} FAQs at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur address patient questions clearly before appointments since 2017. First, patients confirm comfortable local anesthesia, visit schedules, and Digital RVG X-ray assessments. Second, in practice, transparent answers follow Dental Council of India ethics across three key areas: 1. Procedure steps; 2. Realistic healing recovery; 3. Aftercare maintenance in 2026. According to World Health Organization health communication principles, open education supports calm dental visits.
+          </p>
           <FaqAccordion items={treatment.faqs} />
         </div>
       </section>

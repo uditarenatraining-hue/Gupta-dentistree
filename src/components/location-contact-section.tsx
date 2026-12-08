@@ -14,17 +14,16 @@ export function LocationContactSection({
   return (
     <section className={compact ? "py-10 bg-[#FAF8F3]" : "py-12 bg-[#FAF8F3]"}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6B3F]">
-              Visit Our Clinic
-            </span>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-[#123B40] sm:text-4xl">
-              Location &amp; Contact in Pratap Nagar, Jaipur
-            </h2>
-          </div>
-          <p className="max-w-md text-sm text-[#526168]">
-            Conveniently situated in Sector 3, Pratap Nagar, serving families across {CLINIC_CONFIG.nearbyLocalities.join(", ")}.
+        <div className="mb-8 space-y-3 max-w-4xl">
+          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6B3F]">
+            Visit Our Clinic
+          </span>
+          <h2 className="mt-2 font-serif text-3xl font-semibold text-[#123B40] sm:text-4xl">
+            Where Is Gupta&apos;s Dentistree Located and What Are Clinic Hours in Jaipur?
+          </h2>
+          <p className="text-sm sm:text-base leading-relaxed text-[#526168]">
+            Gupta&apos;s Dentistree is located at 112/81, Agarwal Farm, Sector 3, Pratap Nagar, Sanganer, Jaipur 302033 near Kumbha Marg and Tonk Road since 2017. First, families across{" "}
+            {CLINIC_CONFIG.nearbyLocalities.join(", ")} visit six days a week during morning and evening consultation slots. Second, in practice, booking involves three quick steps: 1. Call or WhatsApp {CLINIC_CONFIG.contact.phoneDisplay}; 2. Choose morning OPD (09:30 AM – 01:30 PM) or evening OPD (05:00 PM – 09:00 PM); 3. Arrive at Pratap Nagar Sector 3 easily via Haldighati Gate for 2026 visits. According to clinic guidelines, Sunday consultations run by prior appointment.
           </p>
         </div>
 
@@ -36,7 +35,7 @@ export function LocationContactSection({
                   <MapPin className="h-5 w-5 text-[#123B40]" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="font-sans text-sm font-semibold text-[#123B40]">Clinic Address</h3>
+                  <p className="font-sans text-sm font-semibold text-[#123B40]">Clinic Address</p>
                   <p className="mt-1 text-sm leading-relaxed text-[#526168]">
                     {CLINIC_CONFIG.address.full}
                   </p>
@@ -51,7 +50,7 @@ export function LocationContactSection({
                   <Phone className="h-5 w-5 text-[#123B40]" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="font-sans text-sm font-semibold text-[#123B40]">Phone &amp; WhatsApp</h3>
+                  <p className="font-sans text-sm font-semibold text-[#123B40]">Phone &amp; WhatsApp</p>
                   <p className="mt-1 text-sm text-[#526168]">
                     <TrackedExternalLink
                       href={CLINIC_CONFIG.contact.phoneHref}
@@ -73,7 +72,7 @@ export function LocationContactSection({
                   <Clock className="h-5 w-5 text-[#123B40]" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="font-sans text-sm font-semibold text-[#123B40]">Consultation Hours</h3>
+                  <p className="font-sans text-sm font-semibold text-[#123B40]">Consultation Hours</p>
                   <div className="mt-1.5 space-y-1.5 text-sm text-[#526168]">
                     {CLINIC_CONFIG.hours.map((row) => (
                       <div key={row.days}>

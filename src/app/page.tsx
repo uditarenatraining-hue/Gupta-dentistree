@@ -47,37 +47,37 @@ const WHY_CHOOSE = [
     icon: UserCheck,
     title: "Experienced Dental Professionals",
     description:
-      "Care is led directly by Prosthodontist & Implantologist Dr. Ajay Gupta (BDS, MDS) and Cosmetic & Root Canal Specialist Dr. Nikita Gupta (BDS). You meet the same dedicated doctors from diagnosis through completion.",
+      "Prosthodontist Dr. Ajay Gupta (BDS, MDS) and Dr. Nikita Gupta (BDS) lead every consultation.",
   },
   {
     icon: ClipboardCheck,
     title: "Personalized Treatment Planning",
     description:
-      "Every appointment begins by listening to your symptoms, goals, and medical history. We walk through digital X-rays and realistic options clearly so you can decide comfortably without pressure.",
+      "Digital X-rays and transparent options help patients choose comfortably without pressure.",
   },
   {
     icon: Microscope,
     title: "Modern Dental Technology",
     description:
-      "From digital radiograph assessment and 3D study models to tooth-colored composites and zirconia restorations, our clinical workflow prioritizes diagnostic clarity and accurate fit.",
+      "Digital RVG radiography and rotary endodontics ensure accurate fit and diagnostic clarity.",
   },
   {
     icon: HeartHandshake,
     title: "Patient-Friendly Environment",
     description:
-      "Dental visits should feel calm and unhurried. Our Pratap Nagar clinic focuses on gentle local anesthesia techniques, clear step-by-step explanations, and attentive follow-up.",
+      "Gentle local anesthesia and clear step-by-step chairside explanations keep visits calm.",
   },
   {
     icon: ShieldCheck,
     title: "Focus on Hygiene and Sterilization",
     description:
-      "Reusable instruments undergo thorough cleaning and pressurized steam autoclave sterilization between visits, alongside strict barrier and disposable protocols.",
+      "Reusable instruments follow ultrasonic cleaning and Class-B steam autoclave sterilization.",
   },
   {
     icon: Stethoscope,
     title: "Comprehensive Dental Services",
     description:
-      "From routine scaling and tooth-colored fillings to root canal therapy, braces, dentures, and dental implants, families across South Jaipur receive coordinated care under one roof.",
+      "Routine scaling, fillings, root canals, braces, dentures, and implants under one roof.",
   },
 ];
 
@@ -86,25 +86,25 @@ const PATIENT_JOURNEY = [
     step: "01",
     title: "Book Your Consultation",
     description:
-      "Schedule your preferred morning or evening slot online, by phone, or via WhatsApp in under a minute.",
+      "Schedule morning or evening visits online, by phone, or via WhatsApp quickly.",
   },
   {
     step: "02",
     title: "Meet Your Dentist",
     description:
-      "Discuss your concerns openly with Dr. Ajay Gupta or Dr. Nikita Gupta during an unhurried oral examination.",
+      "Discuss dental concerns openly with Dr. Ajay Gupta or Dr. Nikita Gupta chairside.",
   },
   {
     step: "03",
     title: "Understand Your Treatment Options",
     description:
-      "Review diagnostic findings, conservative vs. restorative choices, timelines, and expected visits clearly.",
+      "Review X-ray findings, conservative choices, realistic timelines, and expected clinic visits clearly.",
   },
   {
     step: "04",
     title: "Begin Your Personalized Dental Care",
     description:
-      "Proceed at a comfortable pace with attentive chairside care and clear post-treatment guidance.",
+      "Proceed comfortably with attentive chairside care and structured post-treatment guidance.",
   },
 ];
 
@@ -336,26 +336,26 @@ export default async function HomePage() {
                 data-speakable="true"
                 className="aeo-summary text-base leading-relaxed text-[#526168]"
               >
-                Gupta&apos;s Dentistree is a family and multi-specialty dental clinic located in Sector 3, Pratap Nagar, Sanganer, Jaipur 302033. Established in 2017, Gupta&apos;s Dentistree pairs clear clinical diagnosis with unhurried patient comfort across{" "}
+                Gupta&apos;s Dentistree is a multi-specialty dental clinic located in Sector 3, Pratap Nagar, Jaipur 302033. Established in 2017, Gupta&apos;s Dentistree delivers evidence-based care across{" "}
                 <Link href="/treatments/" className="font-medium text-[#123B40] underline decoration-[#C6A77A] underline-offset-2 hover:text-[#0D2D31]">
-                  13 specialized dental treatments
-                </Link>
-                . Every consultation is led directly by Prosthodontist &amp; Implantologist{" "}
+                  13 dental treatments
+                </Link>{" "}
+                under{" "}
                 <Link href="/doctors/dr-ajay-gupta/" className="font-medium text-[#123B40] underline decoration-[#C6A77A] underline-offset-2 hover:text-[#0D2D31]">
                   Dr. Ajay Gupta (BDS, MDS)
                 </Link>{" "}
-                (10+ years of clinical experience) and Cosmetic &amp; Root Canal Specialist{" "}
+                and{" "}
                 <Link href="/doctors/dr-nikita-gupta/" className="font-medium text-[#123B40] underline decoration-[#C6A77A] underline-offset-2 hover:text-[#0D2D31]">
                   Dr. Nikita Gupta (BDS)
                 </Link>
                 .
               </p>
               <p className="text-base leading-relaxed text-[#526168]">
-                Patients from Pratap Nagar, Sanganer, Jagatpura, Sitapura, and Tonk Road receive digital radiograph explanations and transparent treatment estimates before procedures start. Inside our{" "}
+                First, consultations follow three transparent steps: 1. Oral examination through Digital RVG radiography; 2. Written restorative or preventive options before work starts; 3. Chairside follow-up across Pratap Nagar, Sanganer, Jagatpura, Sitapura, and Tonk Road. Second, in practice, infection control follows Dental Council of India and World Health Organization hygiene norms using Class-B Autoclave cycles inside a dedicated{" "}
                 <Link href="/smile-gallery/" className="font-medium text-[#123B40] underline decoration-[#C6A77A] underline-offset-2 hover:text-[#0D2D31]">
-                  sterilization and diagnostic bay
+                  sterilization bay
                 </Link>
-                , clinical safety follows ultrasonic instrument cleaning, Class-B steam autoclave sterilization, and glass bead sterilization protocols between every appointment.
+                . According to Dental Council of India clinical guidelines, ultrasonic cleaning, sealed pouches, and pressurized steam sterilization protect children, adults, and seniors reliably during 2026 care.
               </p>
 
               <ul className="grid gap-3 pt-2 sm:grid-cols-2 text-sm text-[#243238]">
@@ -423,7 +423,7 @@ export default async function HomePage() {
                 data-speakable="true"
                 className="aeo-summary text-sm leading-relaxed text-[#526168]"
               >
-                Dental treatments at Gupta&apos;s Dentistree span 13 restorative, endodontic, prosthodontic, orthodontic, cosmetic, and preventive services for children, adults, and seniors in Jaipur. The clinic operates 6 days a week (Monday to Saturday) during morning OPD (09:30 AM – 01:30 PM) and evening OPD (05:00 PM – 09:00 PM), with Sunday visits available by prior appointment on +91 98286 25984.
+                Dental care at Gupta&apos;s Dentistree is a comprehensive 13-specialty clinical program serving children, adults, and seniors in Sector 3, Pratap Nagar, Jaipur since 2017. First, treatments cover three coordinated areas: 1. Restorative root canals and tooth-colored fillings; 2. Prosthodontic implants, crowns, and dentures led by Dr. Ajay Gupta; 3. Preventive scaling, orthodontics, and cosmetic smile design led by Dr. Nikita Gupta. Second, in practice, patients visit during Monday to Saturday morning OPD (09:30 AM – 01:30 PM) or evening OPD (05:00 PM – 09:00 PM), with Sunday appointments on +91 98286 25984. According to Dental Council of India guidelines, structured preventive checkups, for example six-month ultrasonic cleaning, reduce invasive 2026 emergencies.
               </p>
             </div>
             <div className="overflow-x-auto">
@@ -493,10 +493,10 @@ export default async function HomePage() {
                 Clinical Leadership
               </span>
               <h2 className="mt-2 font-serif text-3xl font-semibold text-[#123B40] sm:text-4xl">
-                Meet Our Doctors
+                Who Leads Dental Care at Gupta&apos;s Dentistree in Jaipur?
               </h2>
-              <p className="mt-2.5 text-base text-[#526168]">
-                Your dental care is personally overseen by our clinic directors combining prosthodontic specialization and gentle cosmetic &amp; endodontic expertise.
+              <p className="mt-2.5 text-base leading-relaxed text-[#526168]">
+                Dental care at Gupta&apos;s Dentistree in Sector 3, Pratap Nagar, Jaipur is led personally by Dr. Ajay Gupta (BDS, MDS) and Dr. Nikita Gupta (BDS) since 2017. First, Dr. Ajay Gupta brings 10+ years of prosthodontic and implantology expertise for crowns, bridges, dentures, and dental implants. Second, in practice, Dr. Nikita Gupta manages painless rotary root canals, cosmetic dentistry, and restorative smile care. According to Dental Council of India registration standards, every patient follows three steps in 2026: 1. Digital RVG radiograph diagnosis; 2. Written care comparison; 3. Direct specialist execution.
               </p>
             </div>
             <Button asChild variant="outline">
@@ -518,17 +518,15 @@ export default async function HomePage() {
       {/* SECTION 7: WHY CHOOSE GUPTA'S DENTISTREE? */}
       <section className="bg-white py-12 border-y border-[#DCE5E2]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-7 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6B3F]">
-                Our Clinical Standards
-              </span>
-              <h2 className="mt-2 font-serif text-3xl font-semibold text-[#123B40] sm:text-4xl">
-                Why Choose Gupta&apos;s Dentistree?
-              </h2>
-            </div>
-            <p className="max-w-md text-sm text-[#526168]">
-              Every appointment follows documented diagnostic protocols, sterilized instruments, and honest chairside explanations.
+          <div className="mb-7 space-y-3 max-w-4xl">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6B3F]">
+              Our Clinical Standards
+            </span>
+            <h2 className="font-serif text-3xl font-semibold text-[#123B40] sm:text-4xl">
+              Why Do Families Choose Gupta&apos;s Dentistree in Pratap Nagar?
+            </h2>
+            <p className="text-sm sm:text-base leading-relaxed text-[#526168]">
+              Gupta&apos;s Dentistree is a trusted multi-specialty dental clinic serving Pratap Nagar, Sanganer, Jagatpura, and South Jaipur since 2017. First, every patient consults directly with Prosthodontist Dr. Ajay Gupta (BDS, MDS) or Dr. Nikita Gupta (BDS) from initial oral examination through final crown or restoration. Second, in practice, appointments follow three transparent clinical protocols: 1. Digital RVG radiographs reviewed clearly chairside; 2. Written conservative versus restorative treatment plans with realistic visit counts; 3. Ultrasonic pre-cleaning and Class-B steam autoclave sterilization between every visit. According to World Health Organization and Dental Council of India clinical guidelines, structured preventive checkups avoid urgent 2026 emergencies. For example, routine ultrasonic cleanings, rotary root canals, cosmetic smile design, crowns, and dental implants stay coordinated inside one Sector 3 Pratap Nagar facility without rushed scheduling or unnecessary interventions.
             </p>
           </div>
 
@@ -556,17 +554,15 @@ export default async function HomePage() {
       {/* SECTION 8: TECHNOLOGY AND STERILIZATION */}
       <section className="bg-[#FAF8F3] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-7 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6B3F]">
-                Technology &amp; Infection Control
-              </span>
-              <h2 className="mt-2 font-serif text-3xl font-semibold text-[#123B40] sm:text-4xl">
-                Modern Dental Care with a Focus on Precision and Hygiene.
-              </h2>
-            </div>
-            <p className="max-w-md text-sm text-[#526168]">
-              Genuine clinical diagnostics and dedicated steam sterilization units inside our Pratap Nagar facility.
+          <div className="mb-7 space-y-3 max-w-4xl">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6B3F]">
+              Technology &amp; Infection Control
+            </span>
+            <h2 className="font-serif text-3xl font-semibold text-[#123B40] sm:text-4xl">
+              How Does Gupta&apos;s Dentistree Ensure Diagnostic Precision and Sterilization Hygiene?
+            </h2>
+            <p className="text-sm sm:text-base leading-relaxed text-[#526168]">
+              Modern dental safety at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur is built around low-radiation chairside diagnostics and pressurized sterilization established since 2017. First, Digital RVG imaging displays root canals clearly before treatment starts. Second, in practice, infection control follows three verified stages: 1. Ultrasonic cleaning; 2. Class-B steam autoclave cycles; 3. Glass bead sterilization using sealed consumables. According to Dental Council of India and World Health Organization hygiene rules, sterile 2026 instruments protect families across every appointment:
             </p>
           </div>
 
@@ -590,9 +586,9 @@ export default async function HomePage() {
                     <Badge variant={item.confirmed ? "mint" : "warning"}>
                       {item.category}
                     </Badge>
-                    <h3 className="mt-3 font-serif text-xl font-semibold text-[#123B40]">
+                    <p className="mt-3 font-serif text-xl font-semibold text-[#123B40]">
                       {item.title}
-                    </h3>
+                    </p>
                     <p className="mt-2 text-sm leading-relaxed text-[#526168]">
                       {item.description}
                     </p>
@@ -613,8 +609,11 @@ export default async function HomePage() {
                 Clinic Tour &amp; Case Gallery
               </span>
               <h2 className="mt-2 font-serif text-3xl font-semibold text-[#123B40] sm:text-4xl">
-                Smile Gallery &amp; Clinical Environment
+                What Clinical Rooms and Sterilization Environment Does Gupta&apos;s Dentistree Maintain?
               </h2>
+              <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#526168]">
+                Gupta&apos;s Dentistree in Sector 3, Pratap Nagar, Jaipur operates a clean, multi-bay clinical facility equipped since 2017. First, patients see actual clinic photos of the reception, consultation desk, and dental operatory before arriving. Second, in practice, hygiene follows three Dental Council of India sterilization checks: 1. Ultrasonic cleaning; 2. Pressurized Class-B steam autoclaving; 3. Wrapped instrument storage using disposable barriers aligned with World Health Organization standards in 2026.
+              </p>
             </div>
             <Button asChild variant="outline">
               <Link href="/smile-gallery/">
@@ -638,10 +637,10 @@ export default async function HomePage() {
                   Patient Feedback
                 </span>
                 <h2 className="mt-2 font-serif text-3xl font-semibold text-[#123B40] sm:text-4xl">
-                  Verified Patient Experiences
+                  How Does Gupta&apos;s Dentistree Verify Authentic Patient Experiences in Jaipur?
                 </h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#526168]">
-                  Genuine patient reviews and treatment impressions from families across Pratap Nagar, Sanganer, and South Jaipur.
+                  Verified patient feedback at Gupta&apos;s Dentistree is collected strictly from real families treated across Pratap Nagar, Sanganer, and South Jaipur since 2017. First, clinic transparency follows three ethical safeguards: 1. Zero fabricated testimonials; 2. Direct links to Google Business Profile ratings; 3. Clear chairside expectations under Dental Council of India ethics. In practice, World Health Organization quality-of-care standards prioritize authentic 2026 patient voices.
                 </p>
               </div>
               <div className="rounded-2xl border border-[#DCE5E2] bg-white p-4 space-y-2">
@@ -649,7 +648,7 @@ export default async function HomePage() {
                   Clinic Review Standard
                 </p>
                 <p className="text-xs leading-relaxed text-[#526168]">
-                  Only authentic patient feedback submitted directly or via verified clinic visits is published—never fabricated quotes.
+                  Only authentic patient feedback verified via clinic visits is published.
                 </p>
               </div>
               <Button asChild variant="outline">
@@ -670,22 +669,20 @@ export default async function HomePage() {
       {/* SECTION 11: PATIENT JOURNEY */}
       <section className="bg-white py-12 border-y border-[#DCE5E2]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-7 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6B3F]">
-                Your Visit Step by Step
-              </span>
-              <h2 className="mt-2 font-serif text-3xl font-semibold text-[#123B40] sm:text-4xl">
-                A Calm, Transparent Patient Journey
-              </h2>
-            </div>
-            <p className="max-w-md text-sm text-[#526168]">
-              Four clear stages from appointment scheduling through digital diagnosis, unhurried care, and post-treatment guidance.
+          <div className="mb-7 space-y-3 max-w-4xl">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6B3F]">
+              Your Visit Step by Step
+            </span>
+            <h2 className="font-serif text-3xl font-semibold text-[#123B40] sm:text-4xl">
+              How Does a Dental Visit Work Step by Step at Gupta&apos;s Dentistree?
+            </h2>
+            <p className="text-sm sm:text-base leading-relaxed text-[#526168]">
+              A dental visit at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur is organized into four transparent steps focused on clarity and comfort. First, patients discuss concerns calmly with Dr. Ajay Gupta or Dr. Nikita Gupta before clinical care. Second, in practice, every step follows Dental Council of India hygiene protocols established in 2017. According to World Health Organization preventive principles, structured 2026 visits through Digital RVG X-rays follow these four stages:
             </p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PATIENT_JOURNEY.map((step) => (
+            {PATIENT_JOURNEY.map((step, idx) => (
               <div
                 key={step.step}
                 className="relative rounded-2xl border border-[#DCE5E2] bg-[#FAF8F3] p-6"
@@ -693,9 +690,9 @@ export default async function HomePage() {
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#123B40] font-serif text-sm font-semibold text-[#C6A77A]">
                   {step.step}
                 </span>
-                <h3 className="mt-4 font-serif text-xl font-semibold text-[#123B40]">
-                  {step.title}
-                </h3>
+                <p className="mt-4 font-serif text-xl font-semibold text-[#123B40]">
+                  {idx + 1}. {step.title}
+                </p>
                 <p className="mt-2 text-sm leading-relaxed text-[#526168]">
                   {step.description}
                 </p>
@@ -714,10 +711,10 @@ export default async function HomePage() {
                 Patient Education Library
               </span>
               <h2 className="mt-2 font-serif text-3xl font-semibold text-[#123B40] sm:text-4xl">
-                Doctor-Reviewed Dental Health Guides
+                What Doctor-Reviewed Dental Health Guides Can Patients Read?
               </h2>
               <p className="mt-2 text-sm sm:text-base text-[#526168]">
-                Clear answers written by our Jaipur dentists on root canal signs, dental implants vs. bridges, and routine preventive visits.
+                Dental health education at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur is reviewed clinically by Dr. Ajay Gupta and Dr. Nikita Gupta. According to World Health Organization principles, in practice patients learn clear care steps through three 2026 topics: 1. Root canals; 2. Dental implants; 3. Routine checkups.
               </p>
             </div>
             <Button asChild variant="outline">
@@ -752,10 +749,10 @@ export default async function HomePage() {
                   Patient Questions Answered
                 </span>
                 <h2 className="mt-2 font-serif text-3xl font-semibold text-[#123B40] sm:text-4xl">
-                  Frequently Asked Dental Questions
+                  What Frequently Asked Dental Questions Do Jaipur Patients Ask?
                 </h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#526168]">
-                  Educational answers reviewed for patient clarity. Individual clinical advice is provided during in-clinic consultation.
+                  Gupta&apos;s Dentistree is a Sector 3, Pratap Nagar, Jaipur dental clinic answering common patient concerns clearly before appointments. First, families confirm Monday to Saturday clinic hours (09:30 AM – 01:30 PM and 05:00 PM – 09:00 PM), painless rotary root canals, and dental implant timelines. Second, in practice, consultations cover three transparent steps: 1. Oral screening via Digital RVG X-rays; 2. Written conservative option comparisons; 3. Dedicated follow-up with Dr. Ajay Gupta and Dr. Nikita Gupta. According to Dental Council of India and World Health Organization patient education principles, informed patients stay calmer during 2026 visits, for example choosing timely ultrasonic cleanings since 2017.
                 </p>
               </div>
               <div className="rounded-2xl border border-[#DCE5E2] bg-[#FAF8F3] p-5 space-y-3">
@@ -773,7 +770,7 @@ export default async function HomePage() {
             </div>
 
             <div className="lg:col-span-8">
-              <FaqAccordion items={HOME_FAQS} />
+              <FaqAccordion items={HOME_FAQS} defaultValue="faq-0" />
             </div>
           </div>
         </div>

@@ -38,11 +38,11 @@ export function BlogCard({ article }: { article: BlogArticle }) {
               {article.readTime}
             </span>
           </div>
-          <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-[#123B40]">
+          <p className="mt-3 font-serif text-xl font-semibold leading-snug text-[#123B40]">
             <Link href={`/blog/${article.slug}/`} className="hover:underline">
               {article.title}
             </Link>
-          </h3>
+          </p>
           <p className="mt-2.5 text-sm leading-relaxed text-[#526168]">
             {article.excerpt}
           </p>

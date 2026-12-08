@@ -40,9 +40,9 @@ export function SmileGalleryClient({
     <div className="space-y-8">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <h3 className="font-serif text-2xl font-semibold text-[#123B40]">
+          <p className="font-serif text-2xl font-semibold text-[#123B40]">
             Inside Gupta&apos;s Dentistree, Pratap Nagar
-          </h3>
+          </p>
           <p className="mt-1 text-sm text-[#526168]">
             Genuine photographs from our clinic exterior, reception, diagnostic desk, and sterilization bay. Click any photo to enlarge.
           </p>

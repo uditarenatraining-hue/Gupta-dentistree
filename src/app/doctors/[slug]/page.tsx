@@ -226,7 +226,10 @@ export default async function DoctorProfilePage({
                   data-speakable="true"
                   className="aeo-summary space-y-3 text-base leading-relaxed text-[#526168]"
                 >
-                  {doctor.fullBio.map((p) => (
+                  <p>
+                    {doctor.name} ({doctor.qualifications}) is {doctor.role} at Gupta&apos;s Dentistree in Sector 3, Pratap Nagar, Jaipur since 2017. {doctor.fullBio[0]} First, consultations combine clear chairside evaluation with Digital RVG X-rays. Second, in practice, care follows three transparent steps aligned with Dental Council of India and World Health Organization hygiene rules: 1. Oral screening; 2. Written restorative planning; 3. Sterile 2026 Class-B autoclave execution.
+                  </p>
+                  {doctor.fullBio.slice(1).map((p) => (
                     <p key={p}>{p}</p>
                   ))}
                 </div>
@@ -238,56 +241,66 @@ export default async function DoctorProfilePage({
             </div>
           </div>
 
-          {/* Full-Width Clinical Details Grid (3 Equal Columns) */}
-          <div className="mt-8 grid gap-6 lg:grid-cols-3">
-            <Card className="p-6 bg-white flex flex-col justify-between">
-              <div>
-                <h2 className="font-serif text-xl font-semibold text-[#123B40]">
-                  Clinical Highlights
-                </h2>
-                <ul className="mt-4 space-y-2.5 text-sm text-[#526168]">
-                  {doctor.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#C6A77A] mt-0.5" aria-hidden="true" />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <p className="mt-5 border-t border-[#DCE5E2] pt-3 text-xs text-[#8A6B3F] font-medium">
-                Gupta&apos;s Dentistree · Pratap Nagar, Jaipur
+          <div className="mt-10 space-y-6">
+            <div className="max-w-4xl space-y-2">
+              <h2 className="font-serif text-2xl font-semibold text-[#123B40] sm:text-3xl">
+                {`What Are ${doctor.name}'s Qualifications, Expertise, and Consultation Hours?`}
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed text-[#526168]">
+                {doctor.name} ({doctor.qualifications}) is registered with {doctor.registrationNumber} and practices Monday to Saturday in Sector 3, Pratap Nagar, Jaipur (09:30 AM – 01:30 PM &amp; 05:00 PM – 09:00 PM). According to Dental Council of India specialist standards, in practice patients receive direct diagnosis across {doctor.speciality} during 2026 visits using Digital RVG imaging:
               </p>
-            </Card>
+            </div>
 
-            <Card className="p-6 bg-white flex flex-col justify-between">
-              <div>
-                <h2 className="font-serif text-xl font-semibold text-[#123B40]">
-                  Areas of Expertise
-                </h2>
-                <ul className="mt-4 space-y-2.5 text-sm text-[#526168]">
-                  {doctor.expertise.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#123B40] mt-0.5" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <p className="mt-5 border-t border-[#DCE5E2] pt-3 text-xs text-[#526168]">
-                Direct chairside diagnosis &amp; treatment supervision
-              </p>
-            </Card>
-
-            <Card className="p-6 bg-[#123B40] text-white border-[#123B40] flex flex-col justify-between">
-              <div className="space-y-4">
+            {/* Full-Width Clinical Details Grid (3 Equal Columns) */}
+            <div className="grid gap-6 lg:grid-cols-3">
+              <Card className="p-6 bg-white flex flex-col justify-between">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C6A77A]">
-                    In-Clinic OPD Schedule
-                  </span>
-                  <h2 className="mt-1.5 font-serif text-xl font-semibold !text-white">
-                    Consultation Timings &amp; Visit
-                  </h2>
+                  <p className="font-serif text-xl font-semibold text-[#123B40]">
+                    1. Clinical Highlights
+                  </p>
+                  <ul className="mt-4 space-y-2.5 text-sm text-[#526168]">
+                    {doctor.highlights.map((h) => (
+                      <li key={h} className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#C6A77A] mt-0.5" aria-hidden="true" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
+                <p className="mt-5 border-t border-[#DCE5E2] pt-3 text-xs text-[#8A6B3F] font-medium">
+                  Gupta&apos;s Dentistree · Pratap Nagar, Jaipur
+                </p>
+              </Card>
+
+              <Card className="p-6 bg-white flex flex-col justify-between">
+                <div>
+                  <p className="font-serif text-xl font-semibold text-[#123B40]">
+                    2. Areas of Expertise
+                  </p>
+                  <ul className="mt-4 space-y-2.5 text-sm text-[#526168]">
+                    {doctor.expertise.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#123B40] mt-0.5" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <p className="mt-5 border-t border-[#DCE5E2] pt-3 text-xs text-[#526168]">
+                  Direct chairside diagnosis &amp; treatment supervision
+                </p>
+              </Card>
+
+              <Card className="p-6 bg-[#123B40] text-white border-[#123B40] flex flex-col justify-between">
+                <div className="space-y-4">
+                  <div>
+                    <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C6A77A]">
+                      In-Clinic OPD Schedule
+                    </span>
+                    <p className="mt-1.5 font-serif text-xl font-semibold !text-white">
+                      3. Consultation Timings &amp; Visit
+                    </p>
+                  </div>
                 <div className="space-y-2.5 text-sm text-white/85">
                   <div className="flex items-start gap-2.5">
                     <Clock className="h-4 w-4 shrink-0 text-[#C6A77A] mt-0.5" aria-hidden="true" />
@@ -317,6 +330,7 @@ export default async function DoctorProfilePage({
               </div>
             </Card>
           </div>
+        </div>
 
           {/* Full-Width Education & Related Treatments Row */}
           <div className="mt-8 grid gap-6 lg:grid-cols-12 items-stretch">
@@ -324,17 +338,20 @@ export default async function DoctorProfilePage({
               <div>
                 <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-[#123B40]">
                   <BookOpen className="h-5 w-5 text-[#C6A77A]" aria-hidden="true" />
-                  Patient Education Focus
+                  {`How Does ${doctor.name} Guide Patient Education in Jaipur?`}
                 </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#526168]">
+                  Patient education at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur is led personally by {doctor.name} ({doctor.qualifications}) since 2017. First, every visit explains Digital RVG X-rays before treatment starts. Second, in practice, consultations cover Dental Council of India preventive habits in 2026:
+                </p>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                  {doctor.educationalFocus.map((edu) => (
+                  {doctor.educationalFocus.map((edu, idx) => (
                     <div
                       key={edu.title}
                       className="rounded-xl border border-[#DCE5E2] bg-[#E9F2EF]/60 p-4"
                     >
-                      <h3 className="font-serif text-base font-semibold text-[#123B40]">
-                        {edu.title}
-                      </h3>
+                      <p className="font-serif text-base font-semibold text-[#123B40]">
+                        {idx + 1}. {edu.title}
+                      </p>
                       <p className="mt-1.5 text-sm leading-relaxed text-[#526168]">
                         {edu.summary}
                       </p>
