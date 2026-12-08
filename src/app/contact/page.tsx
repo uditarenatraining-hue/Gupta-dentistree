@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ContactForm } from "@/components/contact-form";
+import { InternalLinksBand } from "@/components/internal-links-band";
 import { LocationContactSection } from "@/components/location-contact-section";
 import { CLINIC_CONFIG } from "@/data/clinic";
 import { buildPageMetadata } from "@/lib/seo";
@@ -111,6 +112,8 @@ export default function ContactPage() {
       </section>
 
       <LocationContactSection source="contact_page_location" />
+
+      <InternalLinksBand excludeHref="/contact/" bgClassName="bg-white" />
     </>
   );
 }

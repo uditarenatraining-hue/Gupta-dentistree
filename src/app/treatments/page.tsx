@@ -3,6 +3,7 @@ import { CalendarCheck, CheckCircle2, Phone } from "lucide-react";
 import { BookAppointmentTrigger } from "@/components/booking-modal";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { TreatmentCard } from "@/components/treatment-card";
+import { InternalLinksBand } from "@/components/internal-links-band";
 import { CtaSection } from "@/components/cta-section";
 import { CLINIC_CONFIG } from "@/data/clinic";
 import { TREATMENTS } from "@/data/treatments";
@@ -114,6 +115,8 @@ export default function TreatmentsOverviewPage() {
           </div>
         </div>
       </section>
+
+      <InternalLinksBand excludeHref="/treatments/" bgClassName="bg-white" />
 
       <CtaSection source="treatments_overview_cta" />
     </>

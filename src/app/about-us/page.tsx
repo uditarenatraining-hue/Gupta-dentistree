@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { BookAppointmentTrigger } from "@/components/booking-modal";
 import { Card } from "@/components/ui/card";
 import { DoctorCard } from "@/components/doctor-card";
+import { InternalLinksBand } from "@/components/internal-links-band";
 import { CtaSection } from "@/components/cta-section";
 import { CLINIC_CONFIG } from "@/data/clinic";
 import { DOCTORS } from "@/data/doctors";
@@ -129,6 +130,8 @@ export default function AboutUsPage() {
           </div>
         </div>
       </section>
+
+      <InternalLinksBand excludeHref="/about-us/" bgClassName="bg-white" />
 
       <CtaSection source="about_cta" />
     </>

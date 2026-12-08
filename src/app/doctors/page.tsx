@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { DoctorCard } from "@/components/doctor-card";
+import { InternalLinksBand } from "@/components/internal-links-band";
 import { CtaSection } from "@/components/cta-section";
 import { CLINIC_CONFIG } from "@/data/clinic";
 import { DOCTORS } from "@/data/doctors";
@@ -59,6 +60,8 @@ export default function DoctorsPage() {
           </div>
         </div>
       </section>
+
+      <InternalLinksBand excludeHref="/doctors/" bgClassName="bg-white" />
 
       <CtaSection source="doctors_listing_cta" />
     </>

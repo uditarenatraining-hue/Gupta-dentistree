@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CLINIC_CONFIG } from "@/data/clinic";
 import { buildPageMetadata } from "@/lib/seo";
@@ -31,8 +32,20 @@ export default function TermsAndConditionsPage() {
           </p>
           <h2 className="font-serif text-xl font-semibold text-[#123B40]">4. Clinic Jurisdiction</h2>
           <p>
-            Any disputes arising out of website use are subject to the applicable laws of India and courts in Jaipur, Rajasthan.
+            Any disputes arising out of website use are subject to the applicable laws of India and courts in Jaipur, Rajasthan. Please also see our{" "}
+            <Link href="/privacy-policy/" className="font-medium text-[#123B40] underline">
+              Privacy Policy
+            </Link>
+            .
           </p>
+          <div className="border-t border-[#DCE5E2] pt-4 flex flex-wrap gap-4 text-xs font-medium text-[#123B40]">
+            <Link href="/" className="hover:underline">Home →</Link>
+            <Link href="/about-us/" className="hover:underline">About Clinic →</Link>
+            <Link href="/doctors/" className="hover:underline">Our Doctors →</Link>
+            <Link href="/treatments/" className="hover:underline">Dental Treatments →</Link>
+            <Link href="/book-appointment/" className="hover:underline">Book Appointment →</Link>
+            <Link href="/contact/" className="hover:underline">Contact Us →</Link>
+          </div>
         </div>
       </div>
     </section>

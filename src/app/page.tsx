@@ -20,6 +20,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { TreatmentCard } from "@/components/treatment-card";
 import { DoctorCard } from "@/components/doctor-card";
+import { BlogCard } from "@/components/blog-card";
 import { SmileGalleryClient } from "@/components/smile-gallery-client";
 import { TestimonialCarousel } from "@/components/testimonial-carousel";
 import { CtaSection } from "@/components/cta-section";
@@ -28,15 +29,16 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import { CLINIC_CONFIG } from "@/data/clinic";
 import { DOCTORS } from "@/data/doctors";
 import { HOME_FEATURED_TREATMENTS } from "@/data/treatments";
+import { BLOG_ARTICLES } from "@/data/blog";
 import { EQUIPMENT_ITEMS } from "@/data/equipment";
 import { HOME_FAQS } from "@/data/faqs";
 import { readClinicDb } from "@/lib/storage";
-import { buildPageMetadata } from "@/lib/seo";
+import { DENTIST_SCHEMA_ID, SITE_URL, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Gupta's Dentistree | Dentist in Pratap Nagar, Jaipur",
   description:
-    "Visit Gupta's Dentistree in Pratap Nagar, Jaipur for dental implants, painless root canal treatment, crowns & bridges, cosmetic dentistry, and family care.",
+    "Dental implants, painless root canal, crowns & cosmetic dentistry in Pratap Nagar, Jaipur since 2017. Book with Dr. Ajay & Dr. Nikita Gupta.",
   path: "/",
 });
 
@@ -108,9 +110,61 @@ const PATIENT_JOURNEY = [
 
 export default async function HomePage() {
   const db = await readClinicDb();
+  const baseUrl = SITE_URL.replace(/\/$/, "");
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: HOME_FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
+  const webPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${baseUrl}/#webpage`,
+    url: `${baseUrl}/`,
+    name: "Gupta's Dentistree | Dentist in Pratap Nagar, Jaipur",
+    inLanguage: "en-IN",
+    about: { "@id": DENTIST_SCHEMA_ID },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: [".aeo-summary", "h1", "[data-speakable='true']"],
+    },
+  };
+
+  const serviceListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Featured Dental Treatments in Jaipur",
+    itemListElement: HOME_FEATURED_TREATMENTS.map((t, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: t.name,
+      url: `${baseUrl}/treatments/${t.slug}/`,
+    })),
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceListSchema) }}
+      />
       {/* SECTION 2: HERO SECTION */}
       <section className="relative overflow-hidden bg-[#FAF8F3] pt-6 pb-10 sm:pt-8 sm:pb-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -125,8 +179,11 @@ export default async function HomePage() {
                 Expert Dental Care for Healthier, Confident Smiles in Jaipur.
               </h1>
 
-              <p className="max-w-2xl text-base leading-relaxed text-[#526168] sm:text-lg">
-                At Gupta&apos;s Dentistree, we believe every smile deserves personalized attention. Experience comprehensive dental care with a focus on comfort, precision and long-term oral health.
+              <p
+                data-speakable="true"
+                className="aeo-summary max-w-2xl text-base leading-relaxed text-[#526168] sm:text-lg"
+              >
+                Gupta&apos;s Dentistree is a multi-specialty dental clinic in Pratap Nagar, Jaipur led by MDS Prosthodontist Dr. Ajay Gupta and Cosmetic &amp; RCT Specialist Dr. Nikita Gupta since 2017.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
@@ -268,18 +325,37 @@ export default async function HomePage() {
                 />
               </div>
             </div>
-            <div className="lg:col-span-6 space-y-5">
+            <div className="lg:col-span-6 space-y-4">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6B3F]">
                 About Gupta&apos;s Dentistree
               </span>
               <h2 className="font-serif text-3xl font-semibold leading-tight text-[#123B40] sm:text-4xl">
-                Personalized Dental Care with a Commitment to Healthy Smiles.
+                What Is Gupta&apos;s Dentistree Dental Clinic?
               </h2>
-              <p className="text-base leading-relaxed text-[#526168]">
-                Established in 2017 in Pratap Nagar, Jaipur, Gupta&apos;s Dentistree was founded with a straightforward philosophy: dental care works best when clinical expertise is paired with honest communication and genuine patient comfort.
+              <p
+                data-speakable="true"
+                className="aeo-summary text-base leading-relaxed text-[#526168]"
+              >
+                Gupta&apos;s Dentistree is a family and multi-specialty dental clinic located in Sector 3, Pratap Nagar, Sanganer, Jaipur 302033. Established in 2017, Gupta&apos;s Dentistree pairs clear clinical diagnosis with unhurried patient comfort across{" "}
+                <Link href="/treatments/" className="font-medium text-[#123B40] underline decoration-[#C6A77A] underline-offset-2 hover:text-[#0D2D31]">
+                  13 specialized dental treatments
+                </Link>
+                . Every consultation is led directly by Prosthodontist &amp; Implantologist{" "}
+                <Link href="/doctors/dr-ajay-gupta/" className="font-medium text-[#123B40] underline decoration-[#C6A77A] underline-offset-2 hover:text-[#0D2D31]">
+                  Dr. Ajay Gupta (BDS, MDS)
+                </Link>{" "}
+                (10+ years of clinical experience) and Cosmetic &amp; Root Canal Specialist{" "}
+                <Link href="/doctors/dr-nikita-gupta/" className="font-medium text-[#123B40] underline decoration-[#C6A77A] underline-offset-2 hover:text-[#0D2D31]">
+                  Dr. Nikita Gupta (BDS)
+                </Link>
+                .
               </p>
               <p className="text-base leading-relaxed text-[#526168]">
-                Whether you visit us for preventive scaling, gentle root canal therapy, cosmetic restorations, or complex prosthodontic implants and dentures, every treatment plan is explained clearly beforehand—supported by strict autoclave sterilization protocols and unhurried chairside care.
+                Patients from Pratap Nagar, Sanganer, Jagatpura, Sitapura, and Tonk Road receive digital radiograph explanations and transparent treatment estimates before procedures start. Inside our{" "}
+                <Link href="/smile-gallery/" className="font-medium text-[#123B40] underline decoration-[#C6A77A] underline-offset-2 hover:text-[#0D2D31]">
+                  sterilization and diagnostic bay
+                </Link>
+                , clinical safety follows ultrasonic instrument cleaning, Class-B steam autoclave sterilization, and glass bead sterilization protocols between every appointment.
               </p>
 
               <ul className="grid gap-3 pt-2 sm:grid-cols-2 text-sm text-[#243238]">
@@ -336,6 +412,74 @@ export default async function HomePage() {
             {HOME_FEATURED_TREATMENTS.map((treatment) => (
               <TreatmentCard key={treatment.slug} treatment={treatment} />
             ))}
+          </div>
+
+          <div className="mt-8 rounded-2xl border border-[#DCE5E2] bg-white p-6 shadow-2xs space-y-5">
+            <div className="space-y-2">
+              <h3 className="font-serif text-2xl font-semibold text-[#123B40]">
+                What Dental Services and Consultation Hours Does Gupta&apos;s Dentistree Offer?
+              </h3>
+              <p
+                data-speakable="true"
+                className="aeo-summary text-sm leading-relaxed text-[#526168]"
+              >
+                Dental treatments at Gupta&apos;s Dentistree span 13 restorative, endodontic, prosthodontic, orthodontic, cosmetic, and preventive services for children, adults, and seniors in Jaipur. The clinic operates 6 days a week (Monday to Saturday) during morning OPD (09:30 AM – 01:30 PM) and evening OPD (05:00 PM – 09:00 PM), with Sunday visits available by prior appointment on +91 98286 25984.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-[#DCE5E2] text-[#123B40]">
+                    <th className="py-2.5 pr-4 font-semibold">Clinical Specialty</th>
+                    <th className="py-2.5 pr-4 font-semibold">Core Procedures in Jaipur</th>
+                    <th className="py-2.5 pr-4 font-semibold">Lead Dentist</th>
+                    <th className="py-2.5 font-semibold">Treatment Guide</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E9F2EF] text-[#526168]">
+                  <tr>
+                    <td className="py-2.5 pr-4 font-medium text-[#243238]">Implants &amp; Prosthodontics</td>
+                    <td className="py-2.5 pr-4">Single &amp; full-arch implants, zirconia crowns, complete dentures</td>
+                    <td className="py-2.5 pr-4">Dr. Ajay Gupta (BDS, MDS)</td>
+                    <td className="py-2.5">
+                      <Link href="/treatments/dental-implants-jaipur/" className="font-medium text-[#123B40] hover:underline">
+                        Dental Implants →
+                      </Link>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 pr-4 font-medium text-[#243238]">Endodontics (Root Canal)</td>
+                    <td className="py-2.5 pr-4">Painless rotary RCT, tooth-colored composite &amp; GIC fillings</td>
+                    <td className="py-2.5 pr-4">Dr. Nikita Gupta (BDS)</td>
+                    <td className="py-2.5">
+                      <Link href="/treatments/root-canal-treatment-jaipur/" className="font-medium text-[#123B40] hover:underline">
+                        Root Canal Care →
+                      </Link>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 pr-4 font-medium text-[#243238]">Cosmetic &amp; Smile Design</td>
+                    <td className="py-2.5 pr-4">Porcelain veneers, teeth whitening, full smile makeovers</td>
+                    <td className="py-2.5 pr-4">Dr. Nikita Gupta (BDS)</td>
+                    <td className="py-2.5">
+                      <Link href="/treatments/cosmetic-dentistry-jaipur/" className="font-medium text-[#123B40] hover:underline">
+                        Cosmetic Dentistry →
+                      </Link>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 pr-4 font-medium text-[#243238]">Preventive &amp; Orthodontics</td>
+                    <td className="py-2.5 pr-4">Ultrasonic scaling &amp; polishing, braces alignment, extractions</td>
+                    <td className="py-2.5 pr-4">Dr. Ajay &amp; Dr. Nikita Gupta</td>
+                    <td className="py-2.5">
+                      <Link href="/treatments/" className="font-medium text-[#123B40] hover:underline">
+                        All 13 Treatments →
+                      </Link>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -556,6 +700,37 @@ export default async function HomePage() {
                   {step.description}
                 </p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 11B: PATIENT EDUCATION GUIDES */}
+      <section className="bg-[#FAF8F3] py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="mb-7 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6B3F]">
+                Patient Education Library
+              </span>
+              <h2 className="mt-2 font-serif text-3xl font-semibold text-[#123B40] sm:text-4xl">
+                Doctor-Reviewed Dental Health Guides
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-[#526168]">
+                Clear answers written by our Jaipur dentists on root canal signs, dental implants vs. bridges, and routine preventive visits.
+              </p>
+            </div>
+            <Button asChild variant="outline">
+              <Link href="/blog/">
+                Read All {BLOG_ARTICLES.length} Articles
+                <ArrowRight className="h-4 w-4 text-[#C6A77A]" aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {BLOG_ARTICLES.slice(0, 3).map((article) => (
+              <BlogCard key={article.slug} article={article} />
             ))}
           </div>
         </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CLINIC_CONFIG } from "@/data/clinic";
 import { buildPageMetadata } from "@/lib/seo";
@@ -38,8 +39,20 @@ export default function PrivacyPolicyPage() {
           </p>
           <h2 className="font-serif text-xl font-semibold text-[#123B40]">5. Contact for Privacy Requests</h2>
           <p>
-            To update or delete your submitted enquiry details, contact {CLINIC_CONFIG.contact.email} or call {CLINIC_CONFIG.contact.phoneDisplay}.
+            To update or delete your submitted enquiry details, contact {CLINIC_CONFIG.contact.email} or call {CLINIC_CONFIG.contact.phoneDisplay}. Also review our{" "}
+            <Link href="/terms-and-conditions/" className="font-medium text-[#123B40] underline">
+              Terms &amp; Conditions
+            </Link>
+            .
           </p>
+          <div className="border-t border-[#DCE5E2] pt-4 flex flex-wrap gap-4 text-xs font-medium text-[#123B40]">
+            <Link href="/" className="hover:underline">Home →</Link>
+            <Link href="/about-us/" className="hover:underline">About Clinic →</Link>
+            <Link href="/doctors/" className="hover:underline">Our Doctors →</Link>
+            <Link href="/treatments/" className="hover:underline">Dental Treatments →</Link>
+            <Link href="/book-appointment/" className="hover:underline">Book Appointment →</Link>
+            <Link href="/contact/" className="hover:underline">Contact Us →</Link>
+          </div>
         </div>
       </div>
     </section>

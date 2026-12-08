@@ -23,6 +23,7 @@ import { Card } from "@/components/ui/card";
 import { CtaSection } from "@/components/cta-section";
 import { CLINIC_CONFIG } from "@/data/clinic";
 import { DOCTORS, getDoctorBySlug } from "@/data/doctors";
+import { BLOG_ARTICLES } from "@/data/blog";
 import { getTreatmentBySlug } from "@/data/treatments";
 import { DENTIST_SCHEMA_ID, SITE_URL, buildPageMetadata } from "@/lib/seo";
 
@@ -63,6 +64,9 @@ export default async function DoctorProfilePage({
   const relatedTreatments = doctor.treatmentSlugs
     .map((s) => getTreatmentBySlug(s))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
+  const authoredArticles = BLOG_ARTICLES.filter(
+    (a) => a.authorSlug === doctor.slug
+  );
   const otherDoctor = DOCTORS.find((d) => d.slug !== doctor.slug);
 
   const personSchema = {
@@ -77,6 +81,19 @@ export default async function DoctorProfilePage({
     knowsAbout: doctor.expertise,
     image: `${SITE_URL}${doctor.portrait}`,
     url: `${SITE_URL}/doctors/${doctor.slug}/`,
+    ...(doctor.university && !doctor.university.toLowerCase().includes("pending")
+      ? {
+          alumniOf: {
+            "@type": "CollegeOrUniversity",
+            name: doctor.university,
+          },
+        }
+      : {}),
+    sameAs: [
+      CLINIC_CONFIG.maps.googleBusinessProfileUrl,
+      CLINIC_CONFIG.social.facebook,
+      CLINIC_CONFIG.social.instagram,
+    ],
     worksFor: {
       "@type": "Dentist",
       "@id": DENTIST_SCHEMA_ID,
@@ -85,11 +102,32 @@ export default async function DoctorProfilePage({
     },
   };
 
+  const profilePageSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${SITE_URL}/doctors/${doctor.slug}/#webpage`,
+    url: `${SITE_URL}/doctors/${doctor.slug}/`,
+    name: doctor.seoTitle,
+    description: doctor.seoDescription,
+    inLanguage: "en-IN",
+    mainEntity: {
+      "@id": `${SITE_URL}/doctors/${doctor.slug}/#physician`,
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: [".aeo-summary", "h1"],
+    },
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageSchema) }}
       />
 
       <section className="bg-[#FAF8F3] py-8 sm:py-10">
@@ -184,7 +222,10 @@ export default async function DoctorProfilePage({
                   </Button>
                 </div>
 
-                <div className="space-y-3 text-base leading-relaxed text-[#526168]">
+                <div
+                  data-speakable="true"
+                  className="aeo-summary space-y-3 text-base leading-relaxed text-[#526168]"
+                >
                   {doctor.fullBio.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
@@ -301,6 +342,24 @@ export default async function DoctorProfilePage({
                   ))}
                 </div>
               </div>
+              {authoredArticles.length > 0 && (
+                <div className="mt-5 border-t border-[#DCE5E2] pt-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8A6B3F]">
+                    Articles by {doctor.name}
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {authoredArticles.map((art) => (
+                      <Link
+                        key={art.slug}
+                        href={`/blog/${art.slug}/`}
+                        className="rounded-lg border border-[#DCE5E2] bg-[#FAF8F3] px-3 py-1.5 text-xs font-medium text-[#123B40] hover:border-[#123B40] hover:bg-[#E9F2EF] transition-colors"
+                      >
+                        {art.title} →
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </Card>
 
             <Card className="lg:col-span-5 p-6 bg-white flex flex-col justify-between">
@@ -323,13 +382,25 @@ export default async function DoctorProfilePage({
                   ))}
                 </div>
               </div>
-              <div className="mt-5 pt-3 border-t border-[#DCE5E2]">
+              <div className="mt-5 pt-3 border-t border-[#DCE5E2] flex flex-wrap items-center gap-4">
                 <Link
                   href="/treatments/"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#123B40] hover:text-[#8A6B3F] transition-colors"
                 >
-                  Browse All 13 Dental Treatments
+                  Browse All 13 Treatments
                   <ArrowRight className="h-4 w-4 text-[#C6A77A]" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/smile-gallery/"
+                  className="text-sm font-medium text-[#526168] hover:text-[#123B40] hover:underline"
+                >
+                  Clinic Tour →
+                </Link>
+                <Link
+                  href="/patient-reviews/"
+                  className="text-sm font-medium text-[#526168] hover:text-[#123B40] hover:underline"
+                >
+                  Patient Reviews →
                 </Link>
               </div>
             </Card>

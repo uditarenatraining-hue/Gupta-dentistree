@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { BlogListingClient } from "@/components/blog-listing-client";
+import { InternalLinksBand } from "@/components/internal-links-band";
 import { CtaSection } from "@/components/cta-section";
 import { BLOG_ARTICLES, BLOG_DISCLAIMER } from "@/data/blog";
 import { CLINIC_CONFIG } from "@/data/clinic";
@@ -59,6 +60,8 @@ export default function BlogListingPage() {
           </p>
         </div>
       </section>
+
+      <InternalLinksBand excludeHref="/blog/" bgClassName="bg-white" />
 
       <CtaSection source="blog_listing_cta" />
     </>

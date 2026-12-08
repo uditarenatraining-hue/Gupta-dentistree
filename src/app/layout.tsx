@@ -7,6 +7,8 @@ import { WhatsAppFloating } from "@/components/whatsapp-floating";
 import { TrackingScripts } from "@/components/tracking-scripts";
 import { BookingModalProvider } from "@/components/booking-modal";
 import { CLINIC_CONFIG } from "@/data/clinic";
+import { DOCTORS } from "@/data/doctors";
+import { TREATMENTS } from "@/data/treatments";
 import {
   DEFAULT_OG_IMAGE,
   DENTIST_SCHEMA_ID,
@@ -35,7 +37,18 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Gupta's Dentistree in Pratap Nagar, Jaipur offers dental implants, root canal treatment, crowns & bridges, cosmetic dentistry, and gentle family care.",
+    "Dental implants, painless root canal, crowns & cosmetic dentistry in Pratap Nagar, Jaipur since 2017. Book with Dr. Ajay & Dr. Nikita Gupta.",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -62,6 +75,8 @@ export default function RootLayout({
     "@id": DENTIST_SCHEMA_ID,
     name: CLINIC_CONFIG.name,
     legalName: CLINIC_CONFIG.legalName,
+    foundingDate: `${CLINIC_CONFIG.establishedYear}`,
+    currenciesAccepted: "INR",
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/images/brand/logo.jpg`,
     image: `${SITE_URL}/images/clinic/clinic-tour-6.webp`,
@@ -69,6 +84,35 @@ export default function RootLayout({
     email: CLINIC_CONFIG.contact.email,
     priceRange: "$$",
     hasMap: CLINIC_CONFIG.maps.directionsUrl,
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: CLINIC_CONFIG.contact.phoneDisplay,
+      email: CLINIC_CONFIG.contact.email,
+      contactType: "appointments",
+      areaServed: "IN",
+    },
+    founder: DOCTORS.map((doc) => ({
+      "@type": "Physician",
+      "@id": `${SITE_URL}/doctors/${doc.slug}/#physician`,
+      name: doc.name,
+    })),
+    employee: DOCTORS.map((doc) => ({
+      "@type": "Physician",
+      "@id": `${SITE_URL}/doctors/${doc.slug}/#physician`,
+      name: doc.name,
+    })),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Dental Treatments at Gupta's Dentistree, Jaipur",
+      itemListElement: TREATMENTS.map((t) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "MedicalProcedure",
+          name: t.name,
+          url: `${SITE_URL}/treatments/${t.slug}/`,
+        },
+      })),
+    },
     medicalSpecialty: [
       "Prosthodontics",
       "Endodontics",
@@ -117,7 +161,11 @@ export default function RootLayout({
         closes: "21:00",
       },
     ],
-    sameAs: [CLINIC_CONFIG.social.facebook, CLINIC_CONFIG.social.instagram],
+    sameAs: [
+      CLINIC_CONFIG.maps.googleBusinessProfileUrl,
+      CLINIC_CONFIG.social.facebook,
+      CLINIC_CONFIG.social.instagram,
+    ],
   };
 
   const websiteSchema = {

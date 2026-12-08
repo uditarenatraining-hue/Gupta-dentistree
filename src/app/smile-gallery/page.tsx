@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SmileGalleryClient } from "@/components/smile-gallery-client";
+import { InternalLinksBand } from "@/components/internal-links-band";
 import { CtaSection } from "@/components/cta-section";
 import { CLINIC_CONFIG } from "@/data/clinic";
 import { buildPageMetadata } from "@/lib/seo";
@@ -54,6 +55,8 @@ export default function SmileGalleryPage() {
           <SmileGalleryClient />
         </div>
       </section>
+
+      <InternalLinksBand excludeHref="/smile-gallery/" bgClassName="bg-white" />
 
       <CtaSection source="smile_gallery_cta" />
     </>

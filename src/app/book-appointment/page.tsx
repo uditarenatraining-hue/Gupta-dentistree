@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Clock, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { AppointmentForm } from "@/components/appointment-form";
+import { InternalLinksBand } from "@/components/internal-links-band";
 import { Card } from "@/components/ui/card";
 import { CLINIC_CONFIG } from "@/data/clinic";
 import { TrackedExternalLink } from "@/components/tracked-link";
@@ -16,6 +18,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function BookAppointmentPage() {
   return (
+    <>
     <section className="bg-[#FAF8F3] py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Breadcrumbs items={[{ label: "Book Appointment" }]} />
@@ -64,7 +67,18 @@ export default function BookAppointmentPage() {
               </div>
               <div className="flex items-start gap-3 text-xs text-[#526168] border-t border-[#E9F2EF] pt-3">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-[#123B40] mt-0.5" aria-hidden="true" />
-                <span>Your phone number and enquiry details are used strictly for appointment coordination.</span>
+                <span>
+                  Your phone number and enquiry details are used strictly for appointment coordination under our{" "}
+                  <Link href="/privacy-policy/" className="font-medium text-[#123B40] underline">
+                    Privacy Policy
+                  </Link>
+                  .
+                </span>
+              </div>
+              <div className="border-t border-[#E9F2EF] pt-3 flex flex-wrap gap-3 text-xs font-medium text-[#123B40]">
+                <Link href="/doctors/" className="hover:underline">Our Doctors →</Link>
+                <Link href="/treatments/" className="hover:underline">All 13 Treatments →</Link>
+                <Link href="/contact/" className="hover:underline">Directions &amp; Map →</Link>
               </div>
             </Card>
           </div>
@@ -75,5 +89,8 @@ export default function BookAppointmentPage() {
         </div>
       </div>
     </section>
+
+    <InternalLinksBand excludeHref="/book-appointment/" bgClassName="bg-white" />
+    </>
   );
 }

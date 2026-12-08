@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { TestimonialCarousel } from "@/components/testimonial-carousel";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { InternalLinksBand } from "@/components/internal-links-band";
 import { CtaSection } from "@/components/cta-section";
 import { CLINIC_CONFIG } from "@/data/clinic";
 import { readClinicDb } from "@/lib/storage";
@@ -120,6 +121,8 @@ export default async function PatientReviewsPage() {
           </Card>
         </div>
       </section>
+
+      <InternalLinksBand excludeHref="/patient-reviews/" bgClassName="bg-white" />
 
       <CtaSection source="patient_reviews_cta" />
     </>

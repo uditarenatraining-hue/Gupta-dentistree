@@ -79,6 +79,18 @@ export default async function BlogArticlePage({
     isAccessibleForFree: true,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
+    medicalAudience: {
+      "@type": "MedicalAudience",
+      audienceType: "Patients",
+    },
+    reviewedBy: {
+      "@type": "Person",
+      name: article.reviewerName,
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: [".aeo-summary", "h1"],
+    },
     author: {
       "@type": "Person",
       name: author?.name || "Dr. Ajay Gupta",
@@ -169,7 +181,10 @@ export default async function BlogArticlePage({
           </div>
 
           <div className="mt-10 space-y-8 rounded-3xl border border-[#DCE5E2] bg-white p-6 sm:p-10">
-            <div className="rounded-2xl border border-[#DCE5E2] bg-[#FAF8F3] p-5 sm:p-6">
+            <div
+              data-speakable="true"
+              className="aeo-summary rounded-2xl border border-[#DCE5E2] bg-[#FAF8F3] p-5 sm:p-6"
+            >
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8A6B3F]">
                 Key Clinical Summary
               </p>
@@ -213,6 +228,18 @@ export default async function BlogArticlePage({
                       {t.name} →
                     </Link>
                   ))}
+                  <Link
+                    href="/book-appointment/"
+                    className="rounded-lg bg-[#123B40] px-3.5 py-2 text-sm font-medium text-white hover:bg-[#0D2D31]"
+                  >
+                    Book Consultation →
+                  </Link>
+                  <Link
+                    href="/doctors/"
+                    className="rounded-lg bg-white px-3.5 py-2 text-sm font-medium text-[#123B40] border border-[#DCE5E2] hover:border-[#123B40]"
+                  >
+                    Meet Our Specialists →
+                  </Link>
                 </div>
               </div>
             )}

@@ -101,12 +101,75 @@ export default async function TreatmentDetailPage({
       : {}),
   };
 
+  const faqSchema =
+    treatment.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: treatment.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
+
+  const howToSchema =
+    treatment.steps.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          name: `How ${treatment.name} Works at Gupta's Dentistree`,
+          description: treatment.procedureOverview,
+          step: treatment.steps.map((s, idx) => ({
+            "@type": "HowToStep",
+            position: idx + 1,
+            name: s.title,
+            text: s.description,
+          })),
+        }
+      : null;
+
+  const webPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: treatment.seoTitle,
+    description: treatment.seoDescription,
+    inLanguage: "en-IN",
+    mainEntity: { "@id": `${pageUrl}#procedure` },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: [".aeo-summary", "h1"],
+    },
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(procedureSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
+      {howToSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
+        />
+      )}
 
       {/* 1 & 2. Breadcrumb + Treatment Hero */}
       <section className="bg-[#FAF8F3] py-12 sm:py-16 border-b border-[#DCE5E2]">
@@ -167,7 +230,10 @@ export default async function TreatmentDetailPage({
           </div>
 
           {treatment.quickAnswer && (
-            <div className="mt-8 rounded-2xl border border-[#DCE5E2] bg-white p-5 sm:p-6 shadow-2xs">
+            <div
+              data-speakable="true"
+              className="aeo-summary mt-8 rounded-2xl border border-[#DCE5E2] bg-white p-5 sm:p-6 shadow-2xs"
+            >
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8A6B3F]">
                 Quick Clinical Answer
               </p>
@@ -193,20 +259,50 @@ export default async function TreatmentDetailPage({
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#DCE5E2] bg-[#FAF8F3] p-6">
+              <div className="rounded-2xl border border-[#DCE5E2] bg-[#FAF8F3] p-6 space-y-4">
                 <h2 className="font-serif text-2xl font-semibold text-[#123B40]">
                   What Is {treatment.name}?
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-[#526168]">
+                <p className="text-base leading-relaxed text-[#526168]">
                   {treatment.whatIs}
                 </p>
+                <div className="overflow-x-auto pt-1">
+                  <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                    <thead>
+                      <tr className="border-b border-[#DCE5E2] text-[#123B40]">
+                        <th className="py-2 pr-3 font-semibold">Clinical Detail</th>
+                        <th className="py-2 font-semibold">Gupta&apos;s Dentistree Summary</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E5E0D5] text-[#526168]">
+                      <tr>
+                        <td className="py-2 pr-3 font-medium text-[#243238]">Category</td>
+                        <td className="py-2">{treatment.category}</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2 pr-3 font-medium text-[#243238]">Typical Visits</td>
+                        <td className="py-2">{treatment.visitsAndRecovery.typicalVisits}</td>
+                      </tr>
+                      {doctor && (
+                        <tr>
+                          <td className="py-2 pr-3 font-medium text-[#243238]">Treating Lead</td>
+                          <td className="py-2">{doctor.name} ({doctor.qualifications})</td>
+                        </tr>
+                      )}
+                      <tr>
+                        <td className="py-2 pr-3 font-medium text-[#243238]">Clinic Location</td>
+                        <td className="py-2">Sector 3, Pratap Nagar, Jaipur 302033</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
 
             <div className="lg:col-span-5 space-y-6">
               <Card className="p-6 bg-[#E9F2EF]/60">
                 <h2 className="font-serif text-xl font-semibold text-[#123B40]">
-                  Common Reasons for Needing Treatment
+                  When Is {treatment.name} Recommended?
                 </h2>
                 <ul className="mt-4 space-y-2.5 text-sm text-[#243238]">
                   {treatment.reasons.map((reason) => (
@@ -349,7 +445,7 @@ export default async function TreatmentDetailPage({
               <div className="flex items-center gap-2 text-[#123B40]">
                 <Clock className="h-5 w-5 text-[#C6A77A]" aria-hidden="true" />
                 <h2 className="font-serif text-xl font-semibold text-[#123B40]">
-                  Expected Visits &amp; Recovery
+                  How Many Visits &amp; Recovery Does {treatment.name} Need?
                 </h2>
               </div>
               <p className="mt-4 text-sm text-[#243238]">
@@ -406,9 +502,14 @@ export default async function TreatmentDetailPage({
                   <p className="mt-1 text-sm font-medium text-[#526168]">{doctor.role}</p>
                   <p className="mt-2 text-sm text-[#526168]">{doctor.shortIntro}</p>
                 </div>
-                <Button asChild variant="outline">
-                  <Link href={`/doctors/${doctor.slug}/`}>View Full Profile</Link>
-                </Button>
+                <div className="flex flex-wrap gap-2.5">
+                  <Button asChild variant="outline">
+                    <Link href={`/doctors/${doctor.slug}/`}>View Full Profile</Link>
+                  </Button>
+                  <Button asChild variant="ghost" size="sm">
+                    <Link href="/smile-gallery/">Clinic Sterilization Tour →</Link>
+                  </Button>
+                </div>
               </div>
             </Card>
           </div>
