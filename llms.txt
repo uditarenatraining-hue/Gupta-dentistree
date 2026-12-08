@@ -1,0 +1,54 @@
+# Gupta's Dentistree Dental Clinic
+
+> Multi-specialty family dental clinic in Pratap Nagar, Jaipur (established 2017), led by Dr. Ajay Gupta (BDS, MDS — Prosthodontist & Implantologist) and Dr. Nikita Gupta (BDS — Cosmetic & Root Canal Specialist). Focused on ethical diagnosis, Class-B autoclave sterilization, painless treatment protocols, and evidence-based tooth preservation.
+
+## Clinic Details & Contact
+- **Legal Name:** Gupta's Dentistree Dental Clinic
+- **Address:** 34/27, 34/25, Sanganer, Sector 3, Pratap Nagar, Jaipur, Rajasthan 302033, India
+- **Service Areas:** Pratap Nagar, Sanganer, Jagatpura, Sitapura, Malviya Nagar, Durgapura, Tonk Road (Jaipur)
+- **Phone / WhatsApp:** +91 98286 25984
+- **Email:** drajaygupta3@gmail.com
+- **Consultation Hours:** Monday – Saturday: 09:30 AM – 01:30 PM & 05:00 PM – 09:00 PM; Sunday: By Appointment
+- **Full LLM Knowledge Digest:** https://uditarenatraining-hue.github.io/Gupta-dentistree/llms-full.txt
+- **Book Appointment:** https://uditarenatraining-hue.github.io/Gupta-dentistree/book-appointment/
+- **Contact & Directions:** https://uditarenatraining-hue.github.io/Gupta-dentistree/contact/
+
+## Doctors
+- [Dr. Ajay Gupta (BDS, MDS (Prosthodontics & Implantology)) — Prosthodontist & Implantologist](https://uditarenatraining-hue.github.io/Gupta-dentistree/doctors/dr-ajay-gupta/): Experienced Prosthodontist and Implantologist with over 10 years of clinical expertise in restoring smiles, dental implants, crowns, bridges, and full mouth rehabilitation.
+- [Dr. Nikita Gupta (BDS) — Cosmetic & Root Canal Specialist](https://uditarenatraining-hue.github.io/Gupta-dentistree/doctors/dr-nikita-gupta/): Cosmetic Dentist and Root Canal Specialist trained at Pacific Dental College, Udaipur, dedicated to gentle, comfortable root canal care and natural aesthetic dentistry.
+- [Our Dental Team Overview](https://uditarenatraining-hue.github.io/Gupta-dentistree/doctors/)
+
+## Dental Treatments
+- [Dental Implants in Jaipur](https://uditarenatraining-hue.github.io/Gupta-dentistree/treatments/dental-implants-jaipur/): Biocompatible titanium tooth root replacements topped with custom-matched crowns for stable, natural-looking tooth replacement.
+- [Root Canal Treatment in Jaipur](https://uditarenatraining-hue.github.io/Gupta-dentistree/treatments/root-canal-treatment-jaipur/): Gentle endodontic care to relieve toothache, remove deep infection, and preserve your natural tooth structure.
+- [Cosmetic Dentistry in Jaipur](https://uditarenatraining-hue.github.io/Gupta-dentistree/treatments/cosmetic-dentistry-jaipur/): Natural-looking aesthetic treatments—composite bonding, veneers, and digital smile planning—tailored to your facial harmony.
+- [Smile Makeover in Jaipur](https://uditarenatraining-hue.github.io/Gupta-dentistree/treatments/smile-makeover-jaipur/): Coordinated multi-step smile designing combining digital previews, veneers, crowns, alignment, and restorative care.
+- [Dental Crowns and Bridges in Jaipur](https://uditarenatraining-hue.github.io/Gupta-dentistree/treatments/dental-crowns-bridges-jaipur/): Custom-fitted zirconia, all-ceramic, and PFM crowns and fixed bridges engineered for natural aesthetics and lasting bite strength.
+- [Teeth Whitening in Jaipur](https://uditarenatraining-hue.github.io/Gupta-dentistree/treatments/teeth-whitening-jaipur/): Dentist-supervised shade brightening options to safely lift external stains—please confirm in-clinic whitening availability during consultation.
+- [Dental Braces & Orthodontics in Jaipur](https://uditarenatraining-hue.github.io/Gupta-dentistree/treatments/dental-braces-jaipur/): Structured orthodontic correction for crowded teeth, gaps, and bite alignment in teens and adults.
+- [Scaling and Polishing in Jaipur](https://uditarenatraining-hue.github.io/Gupta-dentistree/treatments/scaling-polishing-jaipur/): Thorough ultrasonic plaque and tartar removal with gentle polishing to protect gum health and keep breath fresh.
+- [Dental Fillings (Composite & GIC) in Jaipur](https://uditarenatraining-hue.github.io/Gupta-dentistree/treatments/dental-fillings-jaipur/): Tooth-colored composite resin and Glass Ionomer Cement (GIC) restorations to repair cavities and protect tooth structure.
+- [Complete Dentures in Jaipur](https://uditarenatraining-hue.github.io/Gupta-dentistree/treatments/complete-dentures-jaipur/): Custom prosthodontic dentures designed for comfortable fit, clear speech, and natural facial support.
+- [Full Mouth Rehabilitation in Jaipur](https://uditarenatraining-hue.github.io/Gupta-dentistree/treatments/full-mouth-rehabilitation-jaipur/): Comprehensive, phased restoration of severely worn, decayed, or missing teeth to rebuild bite height and function.
+- [Porcelain & Composite Veneers in Jaipur](https://uditarenatraining-hue.github.io/Gupta-dentistree/treatments/veneers-jaipur/): Ultra-thin, custom-crafted shells bonded to the front surfaces of teeth to refine shape, shade, and symmetry.
+- [Tooth Extraction in Jaipur](https://uditarenatraining-hue.github.io/Gupta-dentistree/treatments/tooth-extraction-jaipur/): Careful, comfortable tooth and wisdom-tooth removal with clear post-operative healing guidance and replacement planning.
+- [All Dental Treatments Overview](https://uditarenatraining-hue.github.io/Gupta-dentistree/treatments/)
+
+## Patient Education Blog
+- [When Do You Need Root Canal Treatment?](https://uditarenatraining-hue.github.io/Gupta-dentistree/blog/when-do-you-need-root-canal-treatment/): Most teeth need a root canal when deep decay or a crack reaches the inner nerve, causing lingering hot-cold pain, chewing soreness, or gum swelling. Early care usually saves your natural tooth comfortably in one or two visits.
+- [Dental Implants vs Dental Bridges: How to Choose the Right Option](https://uditarenatraining-hue.github.io/Gupta-dentistree/blog/dental-implants-vs-dental-bridges/): A single-tooth dental implant preserves neighboring healthy teeth and supports jawbone without grinding adjacent enamel, whereas a fixed dental bridge finishes faster in 2 to 3 visits without surgery. The best choice depends on your bone height, nearby tooth strength, and overall health.
+- [How Often Should You Visit a Dentist?](https://uditarenatraining-hue.github.io/Gupta-dentistree/blog/how-often-should-you-visit-a-dentist/): Most healthy adults and children benefit from a dental check-up and gentle cleaning every 6 months to catch silent cavities and gum tartar early. Patients with diabetes, gum disease, braces, or smokers often need visits every 3 to 4 months.
+- [What Causes Bleeding Gums and When Should You See a Dentist?](https://uditarenatraining-hue.github.io/Gupta-dentistree/blog/what-causes-bleeding-gums/): Bleeding gums during brushing are a clear early warning sign of gum inflammation (gingivitis) caused by plaque and hardened tartar along the gumline. Professional ultrasonic scaling paired with soft-bristled brushing usually stops early gum bleeding within one to two weeks.
+- [How to Maintain Healthy Teeth and Gums Every Day](https://uditarenatraining-hue.github.io/Gupta-dentistree/blog/how-to-maintain-healthy-teeth-and-gums/): Protecting natural teeth daily takes only four simple habits: brushing twice for two minutes with fluoride paste, cleaning tight contacts once nightly, rinsing with plain water after sugary chai or snacks, and getting 6-month dental check-ups.
+- [Dental Crowns vs Dental Fillings: Which Restoration Does Your Tooth Need?](https://uditarenatraining-hue.github.io/Gupta-dentistree/blog/dental-crowns-vs-dental-fillings/): A tooth needs a simple filling when decay is small to moderate and healthy walls can support it. A custom dental crown (cap) becomes essential when more than half the tooth is lost, deeply cracked, or after a back-tooth root canal to prevent splitting.
+- [What to Expect During Your First Dental Visit at Gupta's Dentistree](https://uditarenatraining-hue.github.io/Gupta-dentistree/blog/what-to-expect-during-your-first-dental-visit/): Your first visit at Gupta's Dentistree starts with an unhurried conversation about your goals and health history, followed by a gentle tooth and gum exam (plus an X-ray only if needed) and clear options with zero pressure to begin treatment the same day.
+- [Common Dental Problems and Practical Ways to Prevent Them](https://uditarenatraining-hue.github.io/Gupta-dentistree/blog/common-dental-problems-and-their-prevention/): Most dental emergencies trace back to five preventable issues: tooth cavities, bleeding gums, dentin sensitivity, wisdom-tooth crowding, and bad breath. Simple brushing, interdental flossing, plain water rinsing, and twice-yearly cleanings prevent over 80% of painful dental visits.
+- [Complete Dentures in Jaipur: When Do You Need Them and What to Expect](https://uditarenatraining-hue.github.io/Gupta-dentistree/blog/complete-dentures-in-jaipur-when-do-you-need-them/): Complete dentures restore chewing comfort, clear speech, and natural lip support when all upper or lower teeth are missing. Planned carefully across 4 to 5 clinical stages by MDS Prosthodontist Dr. Ajay Gupta—including a wax smile try-in—modern dentures fit comfortably or can pair with two lower implants for extra lock-in grip.
+- [Blog Library](https://uditarenatraining-hue.github.io/Gupta-dentistree/blog/)
+
+## Clinic Information & Policies
+- [About Gupta's Dentistree](https://uditarenatraining-hue.github.io/Gupta-dentistree/about-us/)
+- [Clinic & Sterilization Tour](https://uditarenatraining-hue.github.io/Gupta-dentistree/smile-gallery/)
+- [Patient Reviews & Google Profile](https://uditarenatraining-hue.github.io/Gupta-dentistree/patient-reviews/)
+- [Privacy Policy](https://uditarenatraining-hue.github.io/Gupta-dentistree/privacy-policy/)
+- [Terms & Conditions](https://uditarenatraining-hue.github.io/Gupta-dentistree/terms-and-conditions/)

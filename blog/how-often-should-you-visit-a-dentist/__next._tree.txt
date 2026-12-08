@@ -1,0 +1,5 @@
+:HL["/Gupta-dentistree/_next/static/css/29a6880bac49c858.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"how-often-should-you-visit-a-dentist","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"blog","h":64,"c":"$Q2"}]]
+0:{"b":"-5q1RsnMH09FXkfcEtACG","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

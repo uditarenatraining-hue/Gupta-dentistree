@@ -1,0 +1,4 @@
+:HL["/Gupta-dentistree/_next/static/css/29a6880bac49c858.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"privacy-policy","h":64,"c":"$Q2"}]]
+0:{"b":"-5q1RsnMH09FXkfcEtACG","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
