@@ -14,7 +14,7 @@ export function LocationContactSection({
   return (
     <section className={compact ? "py-10 bg-[#FAF8F3]" : "py-12 bg-[#FAF8F3]"}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-8 space-y-3 max-w-4xl">
+        <div className="mb-8 space-y-3">
           <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6B3F]">
             Visit Our Clinic
           </span>

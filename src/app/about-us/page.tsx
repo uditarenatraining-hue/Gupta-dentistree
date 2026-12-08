@@ -129,11 +129,11 @@ export default function AboutUsPage() {
 
       <section className="bg-[#FAF8F3] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-7 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div className="mb-7 space-y-2.5">
             <h2 className="font-serif text-3xl font-semibold text-[#123B40]">
               Meet Our Clinic Directors
             </h2>
-            <p className="max-w-md text-sm text-[#526168]">
+            <p className="text-sm sm:text-base text-[#526168]">
               Combined MDS prosthodontic, implant, endodontic, and cosmetic dental expertise under one roof.
             </p>
           </div>

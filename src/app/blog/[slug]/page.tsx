@@ -283,7 +283,7 @@ export default async function BlogArticlePage({
 
       <section className="bg-white py-16 border-t border-[#DCE5E2]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
-          <div className="max-w-4xl space-y-2.5">
+          <div className="space-y-2.5">
             <h2 className="font-serif text-3xl font-semibold text-[#123B40]">
               What Next Steps Should Jaipur Patients Take for This Concern?
             </h2>

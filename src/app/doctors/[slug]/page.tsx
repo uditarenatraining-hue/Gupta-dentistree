@@ -249,7 +249,7 @@ export default async function DoctorProfilePage({
           </div>
 
           <div className="mt-10 space-y-6">
-            <div className="max-w-4xl space-y-2">
+            <div className="space-y-2">
               <h2 className="font-serif text-2xl font-semibold text-[#123B40] sm:text-3xl">
                 {`What Are ${doctor.name}'s Qualifications, Expertise, and Consultation Hours?`}
               </h2>

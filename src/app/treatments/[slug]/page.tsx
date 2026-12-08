@@ -319,7 +319,7 @@ export default async function TreatmentDetailPage({
       {/* 7 & 8. Treatment Procedure & Step-by-Step Explanation */}
       <section id="procedure-steps" className="bg-[#E9F2EF] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="max-w-4xl mb-10">
+          <div className="mb-10">
             <h2 className="font-serif text-3xl font-semibold text-[#123B40]">
               {`How Is ${treatment.name} Performed Step by Step?`}
             </h2>
@@ -382,7 +382,7 @@ export default async function TreatmentDetailPage({
             <h2 className="font-serif text-3xl font-semibold text-[#123B40]">
               {`What Treatment Options Are Available for ${treatment.name} in Jaipur?`}
             </h2>
-            <p className="mt-3 max-w-4xl text-sm sm:text-base leading-relaxed text-[#526168]">
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#526168]">
               {treatment.name} options at Gupta&apos;s Dentistree in Sector 3, Pratap Nagar, Jaipur are tailored individually by {doctor ? doctor.name : "our specialist team"} since 2017. First, digital bite and radiograph records clarify structural support before material selection. Second, in practice, comparing three key aspects—1. Biocompatible strength; 2. Natural shade matching; 3. Long-term hygiene—follows American Dental Association restorative guidance for 2026 patients:
             </p>
             <div className="mt-6 grid gap-5 md:grid-cols-3">
@@ -474,7 +474,7 @@ export default async function TreatmentDetailPage({
       {/* 12. Doctor Responsible for Treatment */}
       {doctor && (
         <section className="bg-white py-14 border-y border-[#DCE5E2]">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <Card className="p-6 sm:p-8 bg-[#FAF8F3]">
               <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
                 <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-2xl border border-[#DCE5E2] bg-[#E9F2EF]">
@@ -558,14 +558,20 @@ export default async function TreatmentDetailPage({
 
       {/* 14. Treatment FAQs */}
       <section className="bg-white py-16 border-t border-[#DCE5E2]">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <h2 className="font-serif text-3xl font-semibold text-[#123B40] text-center mb-4">
-            {`What Frequently Asked Questions Do Patients Ask About ${treatment.name}?`}
-          </h2>
-          <p className="mx-auto max-w-3xl text-center text-sm sm:text-base leading-relaxed text-[#526168] mb-8">
-            {treatment.name} FAQs at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur address patient questions clearly before appointments since 2017. First, patients confirm comfortable local anesthesia, visit schedules, and Digital RVG X-ray assessments. Second, in practice, transparent answers follow Dental Council of India ethics across three key areas: 1. Procedure steps; 2. Realistic healing recovery; 3. Aftercare maintenance in 2026. According to World Health Organization health communication principles, open education supports calm dental visits.
-          </p>
-          <FaqAccordion items={treatment.faqs} />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-5 space-y-3 lg:sticky lg:top-24">
+              <h2 className="font-serif text-3xl font-semibold text-[#123B40]">
+                {`What Frequently Asked Questions Do Patients Ask About ${treatment.name}?`}
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed text-[#526168]">
+                {treatment.name} FAQs at Gupta&apos;s Dentistree in Pratap Nagar, Jaipur address patient questions clearly before appointments since 2017. First, patients confirm comfortable local anesthesia, visit schedules, and Digital RVG X-ray assessments. Second, in practice, transparent answers follow Dental Council of India ethics across three key areas: 1. Procedure steps; 2. Realistic healing recovery; 3. Aftercare maintenance in 2026. According to World Health Organization health communication principles, open education supports calm dental visits.
+              </p>
+            </div>
+            <div className="lg:col-span-7">
+              <FaqAccordion items={treatment.faqs} />
+            </div>
+          </div>
         </div>
       </section>
 

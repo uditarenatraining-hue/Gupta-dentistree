@@ -60,16 +60,14 @@ export function InternalLinksBand({
   return (
     <section className={`${bgClassName} py-10 border-t border-[#DCE5E2]`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-6 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6B3F]">
-              Helpful Clinic Resources
-            </span>
-            <h2 className="mt-1 font-serif text-2xl font-semibold text-[#123B40] sm:text-3xl">
-              {heading}
-            </h2>
-          </div>
-          <p className="max-w-md text-xs sm:text-sm text-[#526168]">{subheading}</p>
+        <div className="mb-6 space-y-2">
+          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6B3F]">
+            Helpful Clinic Resources
+          </span>
+          <h2 className="font-serif text-2xl font-semibold text-[#123B40] sm:text-3xl">
+            {heading}
+          </h2>
+          <p className="text-sm text-[#526168]">{subheading}</p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
