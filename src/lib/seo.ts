@@ -86,3 +86,74 @@ export function buildPageMetadata({
     },
   };
 }
+
+interface BuildWebPageSchemaInput {
+  type?:
+    | "WebPage"
+    | "AboutPage"
+    | "CollectionPage"
+    | "ContactPage"
+    | "MedicalWebPage"
+    | "ProfilePage";
+  name: string;
+  description: string;
+  path: string;
+  dateModified?: string;
+  primaryImageUrl?: string;
+  mainEntity?: Record<string, unknown>;
+  additionalProperties?: Record<string, unknown>;
+}
+
+/**
+ * Build consistent Schema.org WebPage (or subtype) JSON-LD connected
+ * to the clinic's #website and #dentist entity graph.
+ */
+export function buildWebPageSchema({
+  type = "WebPage",
+  name,
+  description,
+  path,
+  dateModified = "2026-12-08",
+  primaryImageUrl,
+  mainEntity,
+  additionalProperties,
+}: BuildWebPageSchemaInput) {
+  const normalizedPath = path === "/" ? "/" : `/${path.replace(/^\/+|\/+$/g, "")}/`;
+  const url = `${SITE_URL}${normalizedPath}`;
+  const resolvedImage = primaryImageUrl
+    ? primaryImageUrl.startsWith("http")
+      ? primaryImageUrl
+      : `${SITE_URL}${primaryImageUrl.startsWith("/") ? primaryImageUrl : `/${primaryImageUrl}`}`
+    : undefined;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: "en-IN",
+    dateModified,
+    isPartOf: {
+      "@id": WEBSITE_SCHEMA_ID,
+    },
+    about: {
+      "@id": DENTIST_SCHEMA_ID,
+    },
+    ...(resolvedImage
+      ? {
+          primaryImageOfPage: {
+            "@type": "ImageObject",
+            url: resolvedImage,
+          },
+        }
+      : {}),
+    ...(mainEntity ? { mainEntity } : {}),
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: [".aeo-summary", "h1", "[data-speakable='true']"],
+    },
+    ...(additionalProperties || {}),
+  };
+}

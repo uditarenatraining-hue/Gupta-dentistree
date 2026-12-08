@@ -110,12 +110,19 @@ export default async function DoctorProfilePage({
     name: doctor.seoTitle,
     description: doctor.seoDescription,
     inLanguage: "en-IN",
+    dateModified: "2026-12-08",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": DENTIST_SCHEMA_ID },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}${doctor.portrait}`,
+    },
     mainEntity: {
       "@id": `${SITE_URL}/doctors/${doctor.slug}/#physician`,
     },
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: [".aeo-summary", "h1"],
+      cssSelector: [".aeo-summary", "h1", "[data-speakable='true']"],
     },
   };
 

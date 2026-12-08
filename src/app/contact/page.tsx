@@ -5,7 +5,7 @@ import { ContactForm } from "@/components/contact-form";
 import { InternalLinksBand } from "@/components/internal-links-band";
 import { LocationContactSection } from "@/components/location-contact-section";
 import { CLINIC_CONFIG } from "@/data/clinic";
-import { buildPageMetadata } from "@/lib/seo";
+import { DENTIST_SCHEMA_ID, buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact Gupta's Dentistree | Pratap Nagar, Jaipur",
@@ -21,8 +21,22 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function ContactPage() {
+  const contactPageSchema = buildWebPageSchema({
+    type: "ContactPage",
+    name: "Contact Gupta's Dentistree | Pratap Nagar, Jaipur",
+    description:
+      "Contact Gupta's Dentistree Dental Clinic at 34/27, 34/25, Sector 3, Pratap Nagar, Sanganer, Jaipur. Call +91 98286 25984 or message us online.",
+    path: "/contact/",
+    primaryImageUrl: "/images/clinic/clinic-exterior-wide.jpg",
+    mainEntity: { "@id": DENTIST_SCHEMA_ID },
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageSchema) }}
+      />
       <section className="bg-[#FAF8F3] py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Breadcrumbs items={[{ label: "Contact Us" }]} />
@@ -36,7 +50,7 @@ export default function ContactPage() {
                 <h1 className="mt-2 font-serif text-4xl font-semibold text-[#123B40] sm:text-5xl">
                   Contact Gupta&apos;s Dentistree
                 </h1>
-                <p className="mt-3 text-base leading-relaxed text-[#526168]">
+                <p data-speakable="true" className="aeo-summary mt-3 text-base leading-relaxed text-[#526168]">
                   Have a question about dental timings, directions in Pratap Nagar, or an upcoming treatment? Send us a message or connect directly by phone or WhatsApp.
                 </p>
               </div>

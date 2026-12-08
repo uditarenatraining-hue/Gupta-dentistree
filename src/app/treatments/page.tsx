@@ -7,7 +7,7 @@ import { InternalLinksBand } from "@/components/internal-links-band";
 import { CtaSection } from "@/components/cta-section";
 import { CLINIC_CONFIG } from "@/data/clinic";
 import { TREATMENTS } from "@/data/treatments";
-import { buildPageMetadata } from "@/lib/seo";
+import { SITE_URL, buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Dental Treatments in Jaipur | Gupta's Dentistree",
@@ -23,8 +23,37 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function TreatmentsOverviewPage() {
+  const treatmentsCatalogSchema = buildWebPageSchema({
+    type: "MedicalWebPage",
+    name: "Dental Treatments in Jaipur | Gupta's Dentistree",
+    description:
+      "Explore dental implants, painless root canal treatment, zirconia crowns, veneers, braces, dentures, and scaling at Gupta's Dentistree in Pratap Nagar, Jaipur.",
+    path: "/treatments/",
+    primaryImageUrl: "/images/treatments/dental-implants-model.jpg",
+    mainEntity: {
+      "@type": "ItemList",
+      name: "Specialized Dental Treatments at Gupta's Dentistree",
+      itemListElement: TREATMENTS.map((t, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "MedicalProcedure",
+          "@id": `${SITE_URL}/treatments/${t.slug}/#procedure`,
+          name: t.name,
+          description: t.shortDescription,
+          relevantSpecialty: t.category,
+          url: `${SITE_URL}/treatments/${t.slug}/`,
+        },
+      })),
+    },
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(treatmentsCatalogSchema) }}
+      />
       <section className="bg-[#FAF8F3] py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Breadcrumbs items={[{ label: "Treatments" }]} />
@@ -37,7 +66,7 @@ export default function TreatmentsOverviewPage() {
               <h1 className="mt-2 font-serif text-4xl font-semibold text-[#123B40] sm:text-5xl">
                 Dental Treatments at Gupta&apos;s Dentistree
               </h1>
-              <p className="mt-3 text-base leading-relaxed text-[#526168]">
+              <p data-speakable="true" className="aeo-summary mt-3 text-base leading-relaxed text-[#526168]">
                 From preventive oral hygiene and gentle root canal care to dental implants, ceramic crowns, and smile designing, browse each treatment guide to understand indications, step-by-step procedures, and expected recovery.
               </p>
             </div>

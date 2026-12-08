@@ -11,7 +11,7 @@ import { InternalLinksBand } from "@/components/internal-links-band";
 import { CtaSection } from "@/components/cta-section";
 import { CLINIC_CONFIG } from "@/data/clinic";
 import { DOCTORS } from "@/data/doctors";
-import { buildPageMetadata } from "@/lib/seo";
+import { DENTIST_SCHEMA_ID, buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About Gupta's Dentistree | Dental Clinic in Jaipur",
@@ -27,8 +27,22 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function AboutUsPage() {
+  const aboutPageSchema = buildWebPageSchema({
+    type: "AboutPage",
+    name: "About Gupta's Dentistree Dental Clinic | Pratap Nagar, Jaipur",
+    description:
+      "Founded in 2017 in Pratap Nagar, Jaipur, Gupta's Dentistree combines Dr. Ajay Gupta's prosthodontic expertise with Dr. Nikita Gupta's gentle care.",
+    path: "/about-us/",
+    primaryImageUrl: "/images/clinic/clinic-exterior-wide.jpg",
+    mainEntity: { "@id": DENTIST_SCHEMA_ID },
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }}
+      />
       <section className="bg-[#FAF8F3] py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Breadcrumbs items={[{ label: "About Us" }]} />
@@ -41,7 +55,7 @@ export default function AboutUsPage() {
               <h1 className="font-serif text-4xl font-semibold text-[#123B40] sm:text-5xl">
                 Personalized Dental Care Built on Trust, Precision &amp; Comfort
               </h1>
-              <p className="text-base leading-relaxed text-[#526168]">
+              <p data-speakable="true" className="aeo-summary text-base leading-relaxed text-[#526168]">
                 Gupta&apos;s Dentistree serves families across Pratap Nagar, Sanganer, Jagatpura, Sitapura, and greater Jaipur with comprehensive general, cosmetic, endodontic, and prosthodontic dental care.
               </p>
               <p className="text-base leading-relaxed text-[#526168]">

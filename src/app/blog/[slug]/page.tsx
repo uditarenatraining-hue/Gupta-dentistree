@@ -116,8 +116,11 @@ export default async function BlogArticlePage({
       },
     },
     mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": articleUrl,
+      "@type": "MedicalWebPage",
+      "@id": `${articleUrl}#webpage`,
+      url: articleUrl,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": DENTIST_SCHEMA_ID },
     },
   };
 

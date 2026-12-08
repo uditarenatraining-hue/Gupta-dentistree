@@ -4,7 +4,8 @@ import { SmileGalleryClient } from "@/components/smile-gallery-client";
 import { InternalLinksBand } from "@/components/internal-links-band";
 import { CtaSection } from "@/components/cta-section";
 import { CLINIC_CONFIG } from "@/data/clinic";
-import { buildPageMetadata } from "@/lib/seo";
+import { CLINIC_PHOTOS } from "@/data/gallery";
+import { DENTIST_SCHEMA_ID, SITE_URL, buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Clinic & Smile Gallery | Gupta's Dentistree Jaipur",
@@ -20,8 +21,33 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function SmileGalleryPage() {
+  const gallerySchema = buildWebPageSchema({
+    type: "CollectionPage",
+    name: "Clinic & Smile Gallery | Gupta's Dentistree Jaipur",
+    description:
+      "Take a photo tour of Gupta's Dentistree in Pratap Nagar, Jaipur—our clinic exterior, reception lounge, diagnostic consultation room, and sterilization bay.",
+    path: "/smile-gallery/",
+    primaryImageUrl: "/images/clinic/clinic-exterior-wide.jpg",
+    mainEntity: {
+      "@type": "ImageGallery",
+      name: "Gupta's Dentistree Clinical Environment & Sterilization Photo Tour",
+      about: { "@id": DENTIST_SCHEMA_ID },
+      associatedMedia: CLINIC_PHOTOS.map((photo) => ({
+        "@type": "ImageObject",
+        contentUrl: `${SITE_URL}${photo.src}`,
+        name: photo.title,
+        description: photo.alt,
+        creator: { "@id": DENTIST_SCHEMA_ID },
+      })),
+    },
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(gallerySchema) }}
+      />
       <section className="bg-[#FAF8F3] py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Breadcrumbs items={[{ label: "Smile Gallery" }]} />
@@ -34,7 +60,7 @@ export default function SmileGalleryPage() {
               <h1 className="mt-2 font-serif text-4xl font-semibold text-[#123B40] sm:text-5xl">
                 Clinic &amp; Smile Gallery
               </h1>
-              <p className="mt-3 text-base leading-relaxed text-[#526168]">
+              <p data-speakable="true" className="aeo-summary mt-3 text-base leading-relaxed text-[#526168]">
                 Explore genuine photographs of our Pratap Nagar clinic, reception, digital diagnostic workflow, and sterilization equipment.
               </p>
             </div>

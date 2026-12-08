@@ -78,12 +78,46 @@ export default function RootLayout({
     foundingDate: `${CLINIC_CONFIG.establishedYear}`,
     currenciesAccepted: "INR",
     url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/images/brand/logo.jpg`,
-    image: `${SITE_URL}/images/clinic/clinic-tour-6.webp`,
+    description: CLINIC_CONFIG.tagline,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/images/brand/logo.jpg`,
+    },
+    image: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/images/clinic/clinic-tour-6.webp`,
+    },
     telephone: CLINIC_CONFIG.contact.phoneDisplay,
     email: CLINIC_CONFIG.contact.email,
     priceRange: "$$",
     hasMap: CLINIC_CONFIG.maps.directionsUrl,
+    knowsAbout: [
+      "Dental Implants",
+      "Root Canal Treatment",
+      "Cosmetic Dentistry",
+      "Porcelain Veneers",
+      "Crowns and Bridges",
+      "Complete Dentures",
+      "Teeth Whitening",
+      "Dental Braces",
+      "Full Mouth Rehabilitation",
+      "Ultrasonic Scaling and Polishing",
+    ],
+    potentialAction: {
+      "@type": "ReserveAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${SITE_URL}/book-appointment/`,
+        actionPlatform: [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform",
+        ],
+      },
+      result: {
+        "@type": "Reservation",
+        name: "Dental Consultation Appointment",
+      },
+    },
     contactPoint: {
       "@type": "ContactPoint",
       telephone: CLINIC_CONFIG.contact.phoneDisplay,

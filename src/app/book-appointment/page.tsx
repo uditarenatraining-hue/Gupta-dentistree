@@ -7,7 +7,7 @@ import { InternalLinksBand } from "@/components/internal-links-band";
 import { Card } from "@/components/ui/card";
 import { CLINIC_CONFIG } from "@/data/clinic";
 import { TrackedExternalLink } from "@/components/tracked-link";
-import { buildPageMetadata } from "@/lib/seo";
+import { DENTIST_SCHEMA_ID, SITE_URL, buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Book Appointment | Gupta's Dentistree – Pratap Nagar, Jaipur",
@@ -17,8 +17,38 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function BookAppointmentPage() {
+  const bookingPageSchema = buildWebPageSchema({
+    type: "WebPage",
+    name: "Book Appointment | Gupta's Dentistree – Pratap Nagar, Jaipur",
+    description:
+      "Schedule your dental consultation at Gupta's Dentistree in Pratap Nagar, Jaipur. Morning (09:30 AM–01:30 PM) & Evening (05:00 PM–09:00 PM) slots available.",
+    path: "/book-appointment/",
+    mainEntity: { "@id": DENTIST_SCHEMA_ID },
+    additionalProperties: {
+      potentialAction: {
+        "@type": "ReserveAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: `${SITE_URL}/book-appointment/`,
+          actionPlatform: [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform",
+          ],
+        },
+        result: {
+          "@type": "Reservation",
+          name: "Dental Consultation Booking",
+        },
+      },
+    },
+  });
+
   return (
     <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(bookingPageSchema) }}
+    />
     <section className="bg-[#FAF8F3] py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Breadcrumbs items={[{ label: "Book Appointment" }]} />
@@ -31,7 +61,7 @@ export default function BookAppointmentPage() {
             <h1 className="font-serif text-4xl font-semibold text-[#123B40] sm:text-5xl">
               Book a Dental Consultation
             </h1>
-            <p className="text-base leading-relaxed text-[#526168]">
+            <p data-speakable="true" className="aeo-summary text-base leading-relaxed text-[#526168]">
               Share your preferred date, time slot, and concern. Our coordinator at Gupta&apos;s Dentistree will assign an available specialist and confirm promptly by phone or WhatsApp.
             </p>
 

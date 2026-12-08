@@ -8,7 +8,7 @@ import { InternalLinksBand } from "@/components/internal-links-band";
 import { CtaSection } from "@/components/cta-section";
 import { CLINIC_CONFIG } from "@/data/clinic";
 import { readClinicDb } from "@/lib/storage";
-import { buildPageMetadata } from "@/lib/seo";
+import { DENTIST_SCHEMA_ID, buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Patient Reviews & Feedback | Gupta's Dentistree Jaipur",
@@ -20,8 +20,39 @@ export const metadata: Metadata = buildPageMetadata({
 export default async function PatientReviewsPage() {
   const db = await readClinicDb();
 
+  const reviewsPageSchema = buildWebPageSchema({
+    type: "CollectionPage",
+    name: "Patient Reviews & Feedback | Gupta's Dentistree Jaipur",
+    description:
+      "Read verified patient feedback for Dr. Ajay Gupta and Dr. Nikita Gupta and connect to Gupta's Dentistree Google Business Profile in Pratap Nagar, Jaipur.",
+    path: "/patient-reviews/",
+    mainEntity: { "@id": DENTIST_SCHEMA_ID },
+    additionalProperties:
+      db.reviews.length > 0
+        ? {
+            review: db.reviews.map((rev) => ({
+              "@type": "Review",
+              author: { "@type": "Person", name: rev.patientName },
+              reviewBody: rev.content,
+              datePublished: rev.date,
+              itemReviewed: { "@id": DENTIST_SCHEMA_ID },
+              reviewRating: {
+                "@type": "Rating",
+                ratingValue: rev.rating,
+                bestRating: 5,
+                worstRating: 1,
+              },
+            })),
+          }
+        : undefined,
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewsPageSchema) }}
+      />
       <section className="bg-[#FAF8F3] py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Breadcrumbs items={[{ label: "Patient Reviews" }]} />
@@ -34,7 +65,7 @@ export default async function PatientReviewsPage() {
               <h1 className="mt-2 font-serif text-4xl font-semibold text-[#123B40] sm:text-5xl">
                 Patient Reviews
               </h1>
-              <p className="mt-3 text-base leading-relaxed text-[#526168]">
+              <p data-speakable="true" className="aeo-summary mt-3 text-base leading-relaxed text-[#526168]">
                 Patient trust is earned through honest consultations, clean clinical protocols, and attentive follow-up. View authentic feedback on Google or share your visit experience.
               </p>
             </div>

@@ -131,8 +131,16 @@ export default async function HomePage() {
     "@id": `${baseUrl}/#webpage`,
     url: `${baseUrl}/`,
     name: "Gupta's Dentistree | Dentist in Pratap Nagar, Jaipur",
+    description:
+      "Dental implants, painless root canal, crowns & cosmetic dentistry in Pratap Nagar, Jaipur since 2017. Book with Dr. Ajay & Dr. Nikita Gupta.",
     inLanguage: "en-IN",
+    dateModified: "2026-12-08",
+    isPartOf: { "@id": `${baseUrl}/#website` },
     about: { "@id": DENTIST_SCHEMA_ID },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${baseUrl}/images/clinic/doctors-emblem-standing.jpg`,
+    },
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: [".aeo-summary", "h1", "[data-speakable='true']"],

@@ -5,7 +5,7 @@ import { InternalLinksBand } from "@/components/internal-links-band";
 import { CtaSection } from "@/components/cta-section";
 import { CLINIC_CONFIG } from "@/data/clinic";
 import { DOCTORS } from "@/data/doctors";
-import { buildPageMetadata } from "@/lib/seo";
+import { DENTIST_SCHEMA_ID, SITE_URL, buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Our Dentists in Jaipur | Dr. Ajay & Dr. Nikita Gupta",
@@ -21,8 +21,37 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function DoctorsPage() {
+  const doctorsCollectionSchema = buildWebPageSchema({
+    type: "CollectionPage",
+    name: "Our Dentists in Jaipur | Dr. Ajay & Dr. Nikita Gupta",
+    description:
+      "Meet Dr. Ajay Gupta (BDS, MDS Implantologist) and Dr. Nikita Gupta (BDS Cosmetic & RCT Specialist) at Gupta's Dentistree in Pratap Nagar, Jaipur.",
+    path: "/doctors/",
+    primaryImageUrl: "/images/clinic/doctors-emblem-standing.jpg",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: DOCTORS.map((doc, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "Physician",
+          "@id": `${SITE_URL}/doctors/${doc.slug}/#physician`,
+          name: doc.name,
+          url: `${SITE_URL}/doctors/${doc.slug}/`,
+          jobTitle: doc.role,
+          medicalSpecialty: doc.speciality,
+          worksFor: { "@id": DENTIST_SCHEMA_ID },
+        },
+      })),
+    },
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(doctorsCollectionSchema) }}
+      />
       <section className="bg-[#FAF8F3] py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Breadcrumbs items={[{ label: "Our Doctors" }]} />
@@ -35,7 +64,7 @@ export default function DoctorsPage() {
               <h1 className="mt-2 font-serif text-4xl font-semibold text-[#123B40] sm:text-5xl">
                 Our Dental Team
               </h1>
-              <p className="mt-3 text-base leading-relaxed text-[#526168]">
+              <p data-speakable="true" className="aeo-summary mt-3 text-base leading-relaxed text-[#526168]">
                 At Gupta&apos;s Dentistree, your treatment is guided directly by our founding dentists—combining prosthodontic implant expertise with gentle root canal and aesthetic care. Every patient receives unhurried diagnosis, transparent options, and direct specialist follow-up.
               </p>
             </div>

@@ -5,7 +5,7 @@ import { InternalLinksBand } from "@/components/internal-links-band";
 import { CtaSection } from "@/components/cta-section";
 import { BLOG_ARTICLES, BLOG_DISCLAIMER } from "@/data/blog";
 import { CLINIC_CONFIG } from "@/data/clinic";
-import { buildPageMetadata } from "@/lib/seo";
+import { DENTIST_SCHEMA_ID, SITE_URL, buildPageMetadata, buildWebPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Dental Health Blog | Gupta's Dentistree Jaipur",
@@ -21,8 +21,36 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function BlogListingPage() {
+  const blogCollectionSchema = buildWebPageSchema({
+    type: "CollectionPage",
+    name: "Dental Health Blog | Gupta's Dentistree Jaipur",
+    description:
+      "Read doctor-reviewed guides on root canal care, dental implants vs bridges, bleeding gums, crowns, dentures, and oral hygiene from Gupta's Dentistree.",
+    path: "/blog/",
+    primaryImageUrl: "/images/blog/dental-prevention-essentials.jpg",
+    mainEntity: {
+      "@type": "Blog",
+      "@id": `${SITE_URL}/blog/#blog`,
+      name: "Gupta's Dentistree Dental Health Blog",
+      publisher: { "@id": DENTIST_SCHEMA_ID },
+      blogPost: BLOG_ARTICLES.map((art) => ({
+        "@type": "BlogPosting",
+        headline: art.title,
+        description: art.seoDescription,
+        url: `${SITE_URL}/blog/${art.slug}/`,
+        datePublished: art.publishedAt,
+        dateModified: art.updatedAt,
+        image: `${SITE_URL}${art.featuredImage}`,
+      })),
+    },
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogCollectionSchema) }}
+      />
       <section className="bg-[#FAF8F3] py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Breadcrumbs items={[{ label: "Blog" }]} />
@@ -35,7 +63,7 @@ export default function BlogListingPage() {
               <h1 className="mt-2 font-serif text-4xl font-semibold text-[#123B40] sm:text-5xl">
                 Dental Health Blog
               </h1>
-              <p className="mt-3 text-base leading-relaxed text-[#526168]">
+              <p data-speakable="true" className="aeo-summary mt-3 text-base leading-relaxed text-[#526168]">
                 Clear, medically responsible guides written and clinically reviewed by our dentists to help you make informed oral health decisions.
               </p>
             </div>

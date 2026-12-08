@@ -84,7 +84,13 @@ export default async function TreatmentDetailPage({
       ? "https://schema.org/SurgicalProcedure"
       : "https://schema.org/NoninvasiveProcedure",
     relevantSpecialty: treatment.category,
-    howPerformed: treatment.procedureOverview,
+    howPerformed:
+      treatment.steps.length > 0
+        ? `${treatment.procedureOverview} Steps: ${treatment.steps.map((s, idx) => `${idx + 1}. ${s.title}`).join("; ")}.`
+        : treatment.procedureOverview,
+    ...(treatment.aftercareTips?.length
+      ? { followup: treatment.aftercareTips.join(" ") }
+      : {}),
     image: `${SITE_URL}${treatment.image}`,
     url: pageUrl,
     provider: {
@@ -117,22 +123,6 @@ export default async function TreatmentDetailPage({
         }
       : null;
 
-  const howToSchema =
-    treatment.steps.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "HowTo",
-          name: `How ${treatment.name} Works at Gupta's Dentistree`,
-          description: treatment.procedureOverview,
-          step: treatment.steps.map((s, idx) => ({
-            "@type": "HowToStep",
-            position: idx + 1,
-            name: s.title,
-            text: s.description,
-          })),
-        }
-      : null;
-
   const webPageSchema = {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
@@ -141,10 +131,13 @@ export default async function TreatmentDetailPage({
     name: treatment.seoTitle,
     description: treatment.seoDescription,
     inLanguage: "en-IN",
+    dateModified: "2026-12-08",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": DENTIST_SCHEMA_ID },
     mainEntity: { "@id": `${pageUrl}#procedure` },
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: [".aeo-summary", "h1"],
+      cssSelector: [".aeo-summary", "h1", "[data-speakable='true']"],
     },
   };
 
@@ -162,12 +155,6 @@ export default async function TreatmentDetailPage({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      )}
-      {howToSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
         />
       )}
 
